@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometria no espaço</title>
-<meta name="claude:search" content="Site explicativo de Matemática A do 10.º ano sobre referenciais no espaço: coordenadas de pontos, sólidos num referencial Oxyz, planos paralelos aos planos coordenados, retas paralelas aos eixos e condições de faces e arestas. Fundo preto com figuras 3D animadas que se podem rodar, controlos para mover pontos, planos e retas, resumo e exercícios com soluções. Também imprime numa versão branca e estática para PDF.">
+<meta name="claude:search" content="Site explicativo de Matemática A do 10.º ano sobre referenciais no espaço: coordenadas de pontos, sólidos num referencial Oxyz, planos paralelos aos planos coordenados, retas paralelas aos eixos e condições de faces e arestas. Fundo preto com figuras 3D animadas que se podem rodar, uma mosca a voar num quarto, um robô de cubos com desafios, índice ilustrado, botões para avançar como numa apresentação, resumo e exercícios com soluções. Também imprime numa versão branca e estática para PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,7 +103,24 @@ td.f{font-weight:700;white-space:nowrap}
 .gal figure{margin:0;break-inside:avoid}
 .gal svg{width:100%;height:auto;color:var(--ink)}
 .gal figcaption{font-size:10pt;text-align:center}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.lead{font-size:clamp(18px,1.6vw,20px)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}
+.tc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:100px;transition:border-color .2s,transform .2s}
+.tc:hover,.tc:focus-visible{border-color:var(--ink);transform:translateY(-2px);outline:none}
+.tc .ico{width:96px;height:80px;display:grid;place-items:center;background:radial-gradient(circle,#1b1b24,transparent 72%);border-radius:12px}
+.tc svg{width:100%;height:100%;color:var(--ink)}
+.tc b{display:block;font:700 17px/1.2 Archivo,Inter,sans-serif}
+.tc small{display:block;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.4}
+.pres{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:6px;background:color-mix(in srgb,#15151a 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #33333a;border-radius:999px;padding:6px;box-shadow:0 10px 30px #000a}
+.pres button{font:600 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:#ffffff10;border:0;border-radius:999px;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer}
+.pres button:hover{background:#ffffff22}
+.pres button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pres button.go{background:var(--ink);color:var(--bg)}
+.pres button:disabled{opacity:.35;cursor:default}
+.pres .where2{font-size:13.5px;color:var(--mute);padding:0 8px;white-space:nowrap;max-width:15em;overflow:hidden;text-overflow:ellipsis}
+.pres .where2 b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.pres{left:12px;right:12px;bottom:12px;justify-content:space-between}.pres .where2{max-width:none;flex:1;text-align:center}.pres .fs{display:none}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14.5px;padding-bottom:110px}
 footer p{max-width:none}
 @media(max-width:600px){.fig{min-height:360px}.fig.tall{min-height:420px}.rng{grid-template-columns:4.6em minmax(0,1fr) 2.4em}th,td{padding:10px 10px}table{font-size:14px}.ex>li{padding-left:56px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -111,7 +128,10 @@ footer p{max-width:none}
   @page{size:A4;margin:15mm 14mm}
   :root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#444;--line:#cfcfcf;--panel:#fff;--x:#d23a26;--y:#12925a;--z:#1f5fd6;--acc:#c0136a;--E:#1b1b1b;--dim:#9a9a9a;--sol:#5a74e0;--bld:#555}
   body{background:#fff;color:#111;font-size:10.5pt;line-height:1.45}
-  nav,.ctrl,.hint,.lbls,.fig canvas,.screen,.noprint{display:none!important}
+  nav,.ctrl,.hint,.lbls,.fig canvas,.screen,.noprint,.pres{display:none!important}
+  .tc{border-color:#bbb;break-inside:avoid}
+  .tc .ico{background:none}
+  footer{padding-bottom:0}
   .band{padding:6mm 0}
   .hero{min-height:0;background:none;display:block}
   .hero .txt{padding:0}
@@ -148,16 +168,37 @@ footer p{max-width:none}
   <div class="fig" id="vHero" aria-label="Cubo a rodar num referencial Oxyz"></div>
   <div class="txt">
     <h1>Geometria no espaço</h1>
-    <p class="sub">Referenciais no espaço para Matemática A, 10.º ano. Pontos, sólidos, planos e retas em modelos 3D que podes rodar com o dedo ou com o rato.</p>
+    <p class="sub">Matemática A, 10.º ano. Vamos aprender a dar a morada de qualquer ponto do espaço, com cubos que rodam, um robô feito de blocos e uma mosca que não para quieta.</p>
     <div class="key"><span class="cx">eixo Ox · abcissa</span><span class="cy">eixo Oy · ordenada</span><span class="cz">eixo Oz · cota</span></div>
   </div>
 </header>
 
 <nav aria-label="Secções"><div class="wrap">
-  <a href="#referencial">Referencial</a><a href="#coordenadas">Coordenadas</a><a href="#solidos">Sólidos</a><a href="#planos">Planos</a><a href="#predio">Prédio</a><a href="#retas">Retas</a><a href="#faces">Faces e arestas</a><a href="#resumo">Resumo</a><a href="#praticar">Praticar</a>
+  <a href="#intro">A mosca</a><a href="#indice">Índice</a><a href="#referencial">Referencial</a><a href="#coordenadas">Coordenadas</a><a href="#robo">Robô</a><a href="#solidos">Sólidos</a><a href="#planos">Planos</a><a href="#predio">Prédio</a><a href="#retas">Retas</a><a href="#faces">Faces e arestas</a><a href="#resumo">Resumo</a><a href="#praticar">Praticar</a>
 </div></nav>
 
 <main>
+
+<section class="band" id="intro"><div class="wrap split">
+  <div>
+    <h2>Tudo começou com uma mosca</h2>
+    <p class="lead">Conta a lenda que René Descartes, matemático e filósofo francês, gostava de passar as manhãs deitado na cama a pensar. Um dia ficou a olhar para uma mosca a voar pelo quarto e perguntou-se: <b>como é que eu digo a alguém onde está a mosca, neste preciso momento?</b></p>
+    <p>A resposta dele foi genial: bastam <b>três números</b>. A que distância está a mosca da parede de trás, da parede da esquerda e do chão. O canto do quarto passa a ser a <b>origem</b>, as linhas onde as paredes e o chão se encontram passam a ser os <b>eixos</b>, e nasce o referencial no espaço.</p>
+    <div class="panel">
+      <div class="mu" style="font-size:14px">Morada da mosca, em direto</div>
+      <div class="readout" id="flyOut">M(3; 2; 2)</div>
+      <p class="where">Distância à parede de trás (<span class="cx">abcissa</span>), à parede da esquerda (<span class="cy">ordenada</span>) e ao chão (<span class="cz">cota</span>), em metros. Com números decimais separamos as coordenadas com ponto e vírgula.</p>
+    </div>
+    <p>No fim deste site vais conseguir dar a morada de qualquer ponto do espaço, descobrir os vértices de um cubo sem fazer contas e escrever a equação de um plano só de olhar para ele.</p>
+  </div>
+  <div class="figcol stick"><div class="fig tall" id="vFly" aria-label="Uma mosca a voar num quarto, com as distâncias às paredes e ao chão"></div><p class="hint">A mosca não para quieta. Arrasta para veres o quarto de outro ângulo.</p></div>
+</div></section>
+
+<section class="band" id="indice"><div class="wrap">
+  <h2>Índice</h2>
+  <p>Segue pela ordem com o botão <b>Seguinte</b> (ou com as setas do teclado), como numa apresentação, ou salta diretamente para o que precisares.</p>
+  <div class="toc" id="toc"></div>
+</div></section>
 
 <section class="band" id="referencial"><div class="wrap split">
   <div>
@@ -199,6 +240,23 @@ footer p{max-width:none}
     <p>Se construirmos um paralelepípedo em que <b>[OP]</b> é a diagonal espacial, as projeções ortogonais de P sobre os eixos Ox, Oy e Oz são os pontos <b>P<sub>x</sub></b>, <b>P<sub>y</sub></b> e <b>P<sub>z</sub></b>, que ficam nos números <span class="cx">a</span>, <span class="cy">b</span> e <span class="cz">c</span> de cada eixo. Os planos que passam em P e são perpendiculares aos eixos cortam-nos exatamente nesses pontos.</p>
     <p><b>Truque rápido:</b> se uma coordenada é 0, o ponto está num plano coordenado. Se duas são 0, está num eixo. Experimenta C(0, 2, 0) nos botões acima.</p>
   </div>
+</div></section>
+
+<section class="band" id="robo"><div class="wrap split">
+  <div>
+    <h2>O robô de cubos</h2>
+    <p>Este robô foi construído com cubos de aresta 1, como num jogo de construções. Cada cubo ocupa um pedaço do espaço: as suas coordenadas variam entre dois números inteiros seguidos. Toca num cubo para descobrires onde está.</p>
+    <div class="panel">
+      <div class="readout" id="robOut" style="font-size:clamp(26px,3.4vw,38px)">Toca num cubo</div>
+      <p class="where" id="robWhere"></p>
+    </div>
+    <div class="panel noprint">
+      <h3 style="margin-top:0">Desafio</h3>
+      <p id="robChal" style="margin:0 0 12px"></p>
+      <div class="seg"><button type="button" id="robNew">Novo desafio</button></div>
+    </div>
+  </div>
+  <div class="figcol stick"><div class="fig tall" id="vRob" aria-label="Robô feito de cubos num referencial"></div><p class="hint">Toca num cubo. Arrasta para rodar o robô.</p></div>
 </div></section>
 
 <section class="band" id="solidos"><div class="wrap split">
@@ -344,6 +402,13 @@ footer p{max-width:none}
   <p>Matemática A, 10.º ano · Referenciais no espaço. Para guardar em PDF: abre a página no navegador e escolhe Imprimir e depois Guardar como PDF. A versão impressa sai em fundo branco, com as figuras estáticas e todas as variantes dos sólidos, planos e retas.</p>
 </div></footer>
 
+<div class="pres" role="navigation" aria-label="Avançar como numa apresentação">
+  <button type="button" id="pPrev" aria-label="Página anterior">◀</button>
+  <span class="where2" id="pWhere" aria-live="polite"><b>1/1</b></span>
+  <button type="button" id="pNext" class="go">Seguinte ▶</button>
+  <button type="button" id="pFs" class="fs" aria-label="Ecrã inteiro" title="Ecrã inteiro">⛶</button>
+</div>
+
 <script src="three.min.js"></script>
 <script>
 {
@@ -352,7 +417,7 @@ const GL=(()=>{try{if(!window.THREE)return false;const c=document.createElement(
 if(!GL)document.documentElement.classList.add('nogl');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css=getComputedStyle(document.documentElement);
-const TOK=['x','y','z','acc','E','dim','mute','ink','sol','bld'];
+const TOK=['x','y','z','acc','E','dim','mute','ink','sol','bld','bg'];
 const col3=t=>TOK.includes(t)?(css.getPropertyValue('--'+t).trim()||'#fff'):t;
 const colS=t=>TOK.includes(t)?`var(--${t})`:t;
 const f=n=>(n<0?'−':'')+Math.abs(n);
@@ -396,6 +461,7 @@ function allPts(items){
     if(it.t==='seg')P.push(it.a,it.b);
     else if(it.t==='poly')P.push(...it.pts);
     else if(it.t==='box')P.push(it.a,it.b);
+    else if(it.t==='cube')P.push(it.c,it.c.map(v=>v+1));
     else if(it.p)P.push(it.p);
   }
   return P;
@@ -408,10 +474,10 @@ const parts=t=>Array.isArray(t)?t:[[t,null]];
 
 /* ---------- SVG (fallback + print) ---------- */
 const pr=p=>[p[1]-.52*p[0],-p[2]+.36*p[0]];
-function drawSVG(svg,raw){
+function drawSVG(svg,raw,opt={}){
   const items=expand(raw),P=allPts(items).map(pr);
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[a,b]of P){x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
-  const k=420/Math.max(x1-x0,y1-y0,1),pad=36;
+  const k=(opt.icon?120:420)/Math.max(x1-x0,y1-y0,1),pad=opt.icon?6:36;
   const X=p=>((pr(p)[0]-x0)*k+pad).toFixed(1),Y=p=>((pr(p)[1]-y0)*k+pad).toFixed(1);
   const W=(x1-x0)*k+2*pad,H=(y1-y0)*k+2*pad;
   let s='',L='';
@@ -424,13 +490,16 @@ function drawSVG(svg,raw){
       for(const[a,b]of boxEdges(it.a,it.b)){const h=[a,b].some(q=>q.every((v,i)=>v===hidC[i]));s+=`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" style="stroke:${colS(it.edge)};stroke-width:1.3${h?';stroke-dasharray:5 4;opacity:.6':''}"/>`}
     }
   }
+  const cubes=items.filter(i=>i.t==='cube').sort((a,b)=>(a.c[0]+a.c[1]+a.c[2])-(b.c[0]+b.c[1]+b.c[2]));
+  for(const it of cubes){const[x,y,z]=it.c,X1=x+1,Y1=y+1,Z1=z+1;
+    [[[X1,y,z],[X1,Y1,z],[X1,Y1,Z1],[X1,y,Z1]],[[x,Y1,z],[X1,Y1,z],[X1,Y1,Z1],[x,Y1,Z1]],[[x,y,Z1],[X1,y,Z1],[X1,Y1,Z1],[x,Y1,Z1]]].forEach((F,j)=>{s+=path(F,it.col,1,'bg');if(j===1)s+=path(F,'#000',.3);if(j===2)s+=path(F,'#fff',.25)})}
   for(const it of items){
     if(it.t==='seg')s+=`<line x1="${X(it.a)}" y1="${Y(it.a)}" x2="${X(it.b)}" y2="${Y(it.b)}" style="stroke:${colS(it.col)};stroke-width:${it.w?1.6+it.w:1.3}${it.dash||it.hid?';stroke-dasharray:5 4':''}${it.hid?';opacity:.6':''}" stroke-linecap="round"/>`;
     if(it.t==='arr'){const tip=it.p,b=[...tip];b[it.i]-=.01;const tx=+X(tip),ty=+Y(tip);let dx=tx-X(b),dy=ty-Y(b);const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;const l=11,w=5;s+=`<path d="M${tx} ${ty}L${(tx-dx*l-dy*w).toFixed(1)} ${(ty-dy*l+dx*w).toFixed(1)}L${(tx-dx*l+dy*w).toFixed(1)} ${(ty-dy*l-dx*w).toFixed(1)}Z" style="fill:${colS(it.col)}"/>`}
   }
   for(const it of items){
     if(it.t==='pt')s+=`<circle cx="${X(it.p)}" cy="${Y(it.p)}" r="${4.5*it.r}" style="fill:${colS(it.col)}"/>`;
-    if(it.t==='lab'){
+    if(it.t==='lab'&&!opt.icon){
       let x=+X(it.p)+it.dx,y=+Y(it.p)+it.dy;
       if(it.out){const ox=+X(it.out),oy=+Y(it.out);let dx=x-ox,dy=y-oy;const m=Math.hypot(dx,dy)||1;x+=dx/m*18;y+=dy/m*18}
       const tx=parts(it.text).map(([t,c])=>`<tspan${c?` style="fill:${colS(c)}"`:''}>${esc(t)}</tspan>`).join('');
@@ -463,12 +532,12 @@ class View{
       this.labels=[];this.ctr=new THREE.Vector3();this.ctrT=new THREE.Vector3();this.d=0;this.dT=10;
       const ro=new ResizeObserver(()=>this.size());ro.observe(el);this.ro=ro;
       let px=0,py=0,dn=false;
-      el.addEventListener('pointerdown',e=>{dn=true;px=e.clientX;py=e.clientY;this.last=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}});
+      let sx=0,sy=0;el.addEventListener('pointerdown',e=>{dn=true;px=sx=e.clientX;py=sy=e.clientY;this.last=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}});
       el.addEventListener('pointermove',e=>{if(!dn)return;this.th-=(e.clientX-px)*.008;this.ph=Math.min(1.5,Math.max(.25,this.ph-(e.clientY-py)*.006));px=e.clientX;py=e.clientY;this.last=performance.now()});
-      const up=()=>{dn=false;this.last=performance.now()};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+      const up=()=>{dn=false;this.last=performance.now()};el.addEventListener('pointerup',e=>{up();if(this.o.pick&&Math.hypot(e.clientX-sx,e.clientY-sy)<7){const rr=el.getBoundingClientRect(),m=new THREE.Vector2((e.clientX-rr.left)/rr.width*2-1,-((e.clientY-rr.top)/rr.height)*2+1),rc=new THREE.Raycaster();rc.setFromCamera(m,this.cam);const h=rc.intersectObjects(this.g.children.filter(c=>c.userData.pick!=null))[0];if(h)this.o.pick(h.object.userData.pick)}});el.addEventListener('pointercancel',up);
       const io=new IntersectionObserver(es=>{for(const x of es)this.vis=x.isIntersecting});io.observe(el);this.io=io;
     }
-    this.refresh(true);views.push(this);
+    this.refresh(true);if(GL&&o.setup)o.setup(this);this.ready=true;views.push(this);
   }
   size(){const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.r.setSize(w,h,false);this.cam.aspect=w/h;if(this.o.shift){if(w>900)this.cam.setViewOffset(w,h,-w*.2,h*.04,w,h);else this.cam.setViewOffset(w,h,0,h*.2,w,h)}this.cam.updateProjectionMatrix();this.W=w;this.H=h}
   refresh(first){
@@ -487,7 +556,9 @@ class View{
     const fan=(pts,col,op)=>{const a=[];for(let i=1;i<pts.length-1;i++)for(const q of [pts[0],pts[i],pts[i+1]]){const v=V3(q);a.push(v.x,v.y,v.z)}const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute(a,3));gm.computeVertexNormals();const m=new THREE.Mesh(gm,M(col,op));m.renderOrder=2;this.g.add(m)};
     const line=(a,b,col,dash)=>{const gm=new THREE.BufferGeometry().setFromPoints([V3(a),V3(b)]);const mt=dash?new THREE.LineDashedMaterial({color:col3(col),dashSize:.14*sc,gapSize:.1*sc,transparent:true,opacity:.85}):new THREE.LineBasicMaterial({color:col3(col)});const l=new THREE.Line(gm,mt);if(dash)l.computeLineDistances();this.g.add(l)};
     for(const it of items){
-      if(it.t==='poly'){fan(it.pts,it.col,it.op);if(it.edge)for(let i=0;i<it.pts.length;i++)line(it.pts[i],it.pts[(i+1)%it.pts.length],it.edge)}
+      if(it.svgOnly)continue;
+      if(it.t==='cube'){const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:col3(it.col),emissive:it.sel?0x444444:0x000000}));m.position.copy(V3(it.c.map(v=>v+.5)));m.userData.pick=it.id;this.g.add(m);const ed=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:it.sel?0xffffff:0x050506}));ed.position.copy(m.position);this.g.add(ed)}
+      else if(it.t==='poly'){fan(it.pts,it.col,it.op);if(it.edge)for(let i=0;i<it.pts.length;i++)line(it.pts[i],it.pts[(i+1)%it.pts.length],it.edge)}
       else if(it.t==='box'){for(const F of boxFaces(it.a,it.b))fan(F,it.col,it.op);for(const[a,b]of boxEdges(it.a,it.b))line(a,b,it.edge)}
       else if(it.t==='seg'){if(it.w)cyl(it.a,it.b,.022*it.w*sc,it.col);else line(it.a,it.b,it.col,it.dash)}
       else if(it.t==='arr'){const m=new THREE.Mesh(new THREE.ConeGeometry(.11*sc,.36*sc,16),new THREE.MeshBasicMaterial({color:col3(it.col)}));m.position.copy(V3(it.p));if(it.i===0)m.rotation.x=Math.PI/2;if(it.i===1)m.rotation.z=-Math.PI/2;this.g.add(m)}
@@ -507,6 +578,7 @@ class View{
     this.cam.position.set(this.ctr.x+dd*s*Math.sin(th),this.ctr.y+dd*Math.cos(this.ph),this.ctr.z+dd*s*Math.cos(th));
     this.cam.lookAt(this.ctr);
     this.r.render(this.sc,this.cam);
+    if(this.o.tick&&this.ready)this.o.tick(this,t);
     const v=new THREE.Vector3();
     for(const L of this.labels){
       v.copy(L.v).project(this.cam);let x=(v.x+1)/2*this.W+L.dx,y=(1-v.y)/2*this.H+L.dy;
@@ -527,7 +599,41 @@ new View($('vHero'),()=>{
   for(const[p,q]of boxEdges([0,0,0],[a,a,a]))it.push(seg(p,q,'E'));
   it.push(seg([0,0,0],[a,a,a],'acc',{w:1}),pt([a,a,a],'acc',1),lab([a,a,a],'P(3, 3, 3)','acc',{dy:-22,big:1}));
   return it;
-},{spin:1,stars:1,shift:1,th:.5,ph:1.08,zoom:.66});
+},{spin:1,stars:1,shift:1,th:.5,ph:1.08,zoom:.66,
+  setup(v){v.float=[[new THREE.OctahedronGeometry(.75),'z',[6.2,4.6,-.5]],[new THREE.TetrahedronGeometry(.9),'x',[-2.6,3.9,-1.5]],[new THREE.IcosahedronGeometry(.65),'y',[4.5,-.4,5.2]],[new THREE.DodecahedronGeometry(.6),'acc',[-.8,6.4,3.8]],[new THREE.BoxGeometry(.8,.8,.8),'sol',[7,1.2,3.5]]].map(([gm,c,p])=>{const g=new THREE.Group();g.add(new THREE.Mesh(gm,new THREE.MeshLambertMaterial({color:col3(c),transparent:true,opacity:.3,depthWrite:false})));g.add(new THREE.LineSegments(new THREE.EdgesGeometry(gm),new THREE.LineBasicMaterial({color:col3(c)})));g.position.set(...p);g.userData.y=p[1];v.sc.add(g);return g})},
+  tick(v,t){const T=RM?0:t*.001;v.float.forEach((g,i)=>{g.rotation.x=T*.5+i;g.rotation.y=T*.35+i*2;g.position.y=g.userData.y+Math.sin(T*.9+i*1.7)*.35})}});
+
+/* ---------- a mosca ---------- */
+const d1=v=>(Math.round(v*10)/10).toFixed(1).replace('.',',');
+const roomItems=()=>{const S=5,it=[poly([[0,0,0],[S,0,0],[S,S,0],[0,S,0]],'z',.14),poly([[0,0,0],[S,0,0],[S,0,S],[0,0,S]],'y',.12),poly([[0,0,0],[0,S,0],[0,S,S],[0,0,S]],'x',.12)];
+  for(let n=1;n<S;n++)it.push(seg([n,0,0],[n,S,0],'dim'),seg([0,n,0],[S,n,0],'dim'));
+  it.push(poly([[0,1.4,1.7],[0,3.4,1.7],[0,3.4,3.6],[0,1.4,3.6]],'E',.1,'E'),seg([0,2.4,1.7],[0,2.4,3.6],'E'),seg([0,1.4,2.65],[0,3.4,2.65],'E'));
+  it.push(box([2.6,3.3,0],[5,5,.55],'sol',.2,'sol'),box([4.3,3.5,.55],[4.9,4.8,.8],'E',.25,'E'));
+  return it};
+new View($('vFly'),()=>{const it=roomItems();it.push(axes([5.8,5.8,5.6],{N:[0,0,0]}));
+  const M=[3,2,2];for(const[q,c]of [[[3,2,0],'z'],[[0,2,2],'x'],[[3,0,2],'y']])it.push({...seg(M,q,c,{dash:1}),svgOnly:true});
+  it.push({...pt(M,'acc',1.4),svgOnly:true},{...lab(M,'M(3, 2, 2)','acc',{dy:-20,big:1}),svgOnly:true});return it},
+ {th:.62,ph:1.1,zoom:.78,
+  setup(v){
+    const fly=new THREE.Group(),wm=new THREE.MeshLambertMaterial({color:0xcfe6ff,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false});
+    const body=new THREE.Mesh(new THREE.SphereGeometry(.16,20,14),new THREE.MeshLambertMaterial({color:0x8a8f9c,emissive:0x2a2c33}));body.scale.set(.85,.8,1.45);fly.add(body);
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.12,18,12),new THREE.MeshLambertMaterial({color:0x8a8f9c,emissive:0x2a2c33}));head.position.z=.26;fly.add(head);
+    for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),new THREE.MeshBasicMaterial({color:col3('acc')}));e.position.set(sx*.08,.04,.32);fly.add(e)}
+    v.wings=[-1,1].map(sx=>{const p=new THREE.Group(),w=new THREE.Mesh(new THREE.CircleGeometry(.2,20),wm);w.scale.set(1,.55,1);w.rotation.x=-Math.PI/2;w.position.x=sx*.2;p.add(w);p.position.y=.1;p.userData.s=sx;fly.add(p);return p});
+    fly.scale.setScalar(1.7);v.sc.add(fly);v.fly=fly;
+    v.fl=['z','x','y'].map(c=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]),new THREE.LineDashedMaterial({color:col3(c),dashSize:.14,gapSize:.1}));v.sc.add(l);const d=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),new THREE.MeshBasicMaterial({color:col3(c)}));v.sc.add(d);return{l,d}});
+    v.flab=document.createElement('div');v.flab.className='lb big';v.flab.style.color=col3('acc');v.lb.appendChild(v.flab);v.prev=null;v.nxt=0;
+  },
+  tick(v,t){
+    const T=RM?3:t*.001,P=T2=>[2.5+1.5*Math.sin(T2*.55),2.4+1.6*Math.sin(T2*.83+1),2.4+1.1*Math.sin(T2*1.1+2)+.12*Math.sin(T2*7)];
+    const p=P(T),q=P(T+.05);v.fly.position.copy(V3(p));v.fly.lookAt(V3(q));
+    for(const w of v.wings)w.rotation.z=w.userData.s*(RM?.3:.25+.6*Math.sin(T*70));
+    const pr3=[[p[0],p[1],0],[0,p[1],p[2]],[p[0],0,p[2]]];
+    v.fl.forEach((o,i)=>{o.l.geometry.setFromPoints([V3(p),V3(pr3[i])]);o.l.computeLineDistances();o.d.position.copy(V3(pr3[i]))});
+    const s=V3(p).project(v.cam);v.flab.style.transform=`translate(${((s.x+1)/2*v.W).toFixed(1)}px,${((1-s.y)/2*v.H-30).toFixed(1)}px) translate(-50%,-50%)`;
+    const txt=`M(${d1(p[0])}; ${d1(p[1])}; ${d1(p[2])})`;v.flab.textContent=txt;
+    if(t>v.nxt){v.nxt=t+120;$('flyOut').innerHTML=`<span class="ca">M</span>(<span class="cx">${d1(p[0])}</span>; <span class="cy">${d1(p[1])}</span>; <span class="cz">${d1(p[2])}</span>)`}
+  }});
 
 /* ---------- referencial ---------- */
 new View($('vRef'),()=>[axes(4.6,{N:[3,3,3],planes:1})],{th:.62,ph:1.05,zoom:.78});
@@ -565,6 +671,28 @@ const PRE=[['P',3,4,2],['A',-2,3,4],['B',2,-3,-2],['C',0,2,0],['E',-1,2,2],['F',
 $('presets').innerHTML=PRE.map(([n,a,b,c],i)=>`<button type="button" data-i="${i}">${n}${fp([a,b,c])}</button>`).join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[,a,bb,c]=PRE[+b.dataset.i];Object.assign(st,{a,b:bb,c});coordUI()});
 coordUI();
+
+/* ---------- robô ---------- */
+const ROB=[];
+[[1,1,0],[1,1,1],[1,3,0],[1,3,1]].forEach(c=>ROB.push({c,col:'y'}));
+for(const x of [0,1])for(const y of [1,2,3])for(const z of [2,3,4])ROB.push({c:[x,y,z],col:'z'});
+[[1,0,2],[1,0,3],[1,4,2],[1,4,3]].forEach(c=>ROB.push({c,col:'x'}));
+for(const x of [0,1])for(const y of [1,2,3])ROB.push({c:[x,y,5],col:(x===1&&y!==2)?'acc':'E'});
+ROB.push({c:[0,2,6],col:'acc'});
+let robSel=ROB.findIndex(r=>r.c.join()==='1,1,5'),chal=-1;
+const robBuild=()=>{const it=[axes([4.2,6.4,8.6],{N:[1,1,1]})];ROB.forEach((r,i)=>it.push({t:'cube',c:r.c,col:r.col,id:i,sel:i===robSel}));
+  if(robSel>=0){const far=ROB[robSel].c.map(v=>v+1);it.push(pt(far,'ink',1.1),lab(far,fp(far),'ink',{dy:-18,big:1}))}return it};
+const vR=new View($('vRob'),robBuild,{th:.7,ph:1.12,zoom:.8,pick:i=>{robSel=i;robUI(true)}});
+const robUI=(picked)=>{
+  const[x,y,z]=ROB[robSel].c,far=[x+1,y+1,z+1];
+  $('robOut').innerHTML=`Vértice mais afastado: <span class="ca nw">${fp(far)}</span>`;
+  $('robWhere').innerHTML=`Este cubo vai de <b class="cx">x = ${x}</b> a <b class="cx">${x+1}</b>, de <b class="cy">y = ${y}</b> a <b class="cy">${y+1}</b> e de <b class="cz">z = ${z}</b> a <b class="cz">${z+1}</b>. Por uma condição: <b class="nw">${x} ≤ x ≤ ${x+1}</b> ∧ <b class="nw">${y} ≤ y ≤ ${y+1}</b> ∧ <b class="nw">${z} ≤ z ≤ ${z+1}</b>.`;
+  if(picked&&chal>=0){const ok=robSel===chal;$('robChal').innerHTML=ok?`<b class="cy">Acertaste!</b> É esse mesmo, o cubo com vértice mais afastado em ${fp(ROB[chal].c.map(v=>v+1))}. Carrega em Novo desafio para continuar.`:`Ainda não: esse cubo tem o vértice mais afastado em ${fp(far)}. Procura o que tem ${fp(ROB[chal].c.map(v=>v+1))}.`;if(ok)chal=-1}
+  vR.refresh();
+};
+const newChal=()=>{let i;do{i=Math.floor(Math.random()*ROB.length)}while(i===robSel||(ROB[i].col==='z'&&ROB[i].c[0]===0&&ROB[i].c[1]===2));chal=i;$('robChal').innerHTML=`Toca no cubo cujo vértice mais afastado da origem é <b class="ca nw">${fp(ROB[i].c.map(v=>v+1))}</b>.`};
+$('robNew').addEventListener('click',newChal);
+newChal();robUI(false);
 
 /* ---------- sólidos ---------- */
 const SOL=[
@@ -736,6 +864,37 @@ const faceBuild=()=>{
 const vF=new View($('vFace'),faceBuild,{th:.6,ph:1.08,zoom:.8});
 $('pfList').innerHTML=PF.map((S,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${i===0}"><span>${S.nome} <span class="mu">· ${S.eq}</span></span><span class="eq c${S.k}" style="font-size:15px">${S.cond}</span><small>${S.txt}</small></button></li>`).join('');
 $('pfList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pfI=+b.dataset.i;pressed($('pfList'),b);vF.refresh()});
+
+/* ---------- índice ---------- */
+const TOC=[
+  ['intro','A mosca de Descartes','Como nasceu a ideia de dar uma morada a cada ponto.',()=>{const it=roomItems().slice(0,3);it.push(pt([3,2,2],'acc',2.2),seg([3,2,2],[3,2,0],'z',{dash:1}));return it}],
+  ['referencial','O referencial Oxyz','Três eixos, uma origem e três planos coordenados.',()=>[axes(3,{N:[0,0,0],planes:1})]],
+  ['coordenadas','Coordenadas de um ponto','Abcissa, ordenada e cota: o caminho até P.',()=>[axes(3.2,{N:[0,0,0]}),box([0,0,0],[2,2.4,1.6],'sol',.12,'dim'),seg([0,0,0],[2,0,0],'x',{w:2}),seg([2,0,0],[2,2.4,0],'y',{w:2}),seg([2,2.4,0],[2,2.4,1.6],'z',{w:2}),pt([2,2.4,1.6],'acc',1.8)]],
+  ['robo','O robô de cubos','Toca nos cubos, descobre onde estão e faz os desafios.',()=>ROB.map((r,i)=>({t:'cube',c:r.c,col:r.col}))],
+  ['solidos','Sólidos no referencial','Vértices de cubos, prismas e pirâmides, e volumes.',()=>{const V={O:[0,0,0],A:[3,0,0],B:[3,3,0],C:[0,3,0],T:[1.5,1.5,3.5]};return [axes(4,{N:[0,0,0]}),...['OAB','OBC'].map(()=>null).filter(Boolean),poly([V.O,V.A,V.B,V.C],'sol',.2,'E'),poly([V.A,V.B,V.T],'sol',.3,'E'),poly([V.B,V.C,V.T],'sol',.2,'E'),poly([V.O,V.A,V.T],'sol',.15,'E')]}],
+  ['planos','Planos paralelos','x = a, y = b e z = c: uma coordenada fixa.',()=>[axes(3,{N:[0,0,0]}),poly([[-2,-2,1.6],[2.4,-2,1.6],[2.4,2.4,1.6],[-2,2.4,1.6]],'z',.4,'z'),pt([0,0,1.6],'z',1.6)]],
+  ['predio','O prédio','Cada face do edifício está num plano.',()=>{const it=[box([0,0,0],[9,8,15],'bld',.15,'E')];for(const z of [0,3.75,7.5,11.25])for(const[a,b]of [[1.2,3.2],[4.8,6.8]])it.push(poly([[9,a,z+1],[9,b,z+1],[9,b,z+2.8],[9,a,z+2.8]],'E',.4));it.push(poly([[-2,-2,15],[11,-2,15],[11,10,15],[-2,10,15]],'z',.35,'z'));return it}],
+  ['retas','Retas paralelas aos eixos','Dois planos que se cortam numa reta.',()=>lineBuild({k:'x',p:1.5,q:1.5}).map(i=>i.t==='axes'?axes(3,{N:[0,0,0]}):i)],
+  ['faces','Faces e arestas','Condições com intervalos para faces e arestas.',()=>[box([0,0,0],[3,2,4],'sol',.12,'E'),poly([[0,0,4],[3,0,4],[3,2,4],[0,2,4]],'z',.6,'z'),seg([3,0,0],[3,0,4],'acc',{w:2.5})]],
+  ['resumo','Resumo para estudar','A matéria toda numa tabela.',()=>[0,1.2,2.4].map((z,i)=>poly([[0,0,z],[3,0,z],[3,3,z],[0,3,z]],AX[2-i],.45,AX[2-i]))],
+  ['praticar','Praticar','Sete exercícios com soluções no fim.',()=>[box([0,0,0],[3,3,3],'sol',.15,'E'),pt([3,3,3],'acc',2.2),pt([3,0,0],'x',1.6),pt([0,3,0],'y',1.6),pt([0,0,3],'z',1.6)]]
+];
+$('toc').innerHTML=TOC.map(([id,t,d],i)=>`<a class="tc" href="#${id}"><span class="ico" data-ti="${i}"></span><span><b>${t}</b><small>${d}</small></span></a>`).join('');
+document.querySelectorAll('[data-ti]').forEach(e=>{const s=document.createElementNS(NS,'svg');s.setAttribute('aria-hidden','true');drawSVG(s,TOC[+e.dataset.ti][3](),{icon:1});e.appendChild(s)});
+
+/* ---------- modo apresentação ---------- */
+const PAGES=[document.querySelector('.hero'),...document.querySelectorAll('main > section.band')];
+const ptitle=el=>el.classList.contains('hero')?'Início':(el.querySelector('h2')?.textContent||'');
+let cur=0;
+const curPage=()=>{const y=innerHeight*.35;let c=0;PAGES.forEach((el,i)=>{if(el.getBoundingClientRect().top<=y)c=i});return c};
+const pUI=()=>{cur=curPage();$('pWhere').innerHTML=`<b>${cur+1}/${PAGES.length}</b> · ${esc(ptitle(PAGES[cur]))}`;$('pPrev').disabled=cur===0;$('pNext').disabled=cur===PAGES.length-1;$('pNext').textContent=cur===0?'Começar ▶':'Seguinte ▶'};
+const goTo=i=>{i=Math.max(0,Math.min(PAGES.length-1,i));const el=PAGES[i];const top=el.getBoundingClientRect().top+scrollY-(i?(document.querySelector('nav').offsetHeight):0);scrollTo({top,behavior:RM?'auto':'smooth'})};
+$('pNext').addEventListener('click',()=>goTo(curPage()+1));
+$('pPrev').addEventListener('click',()=>{const c=curPage(),el=PAGES[c];goTo(el.getBoundingClientRect().top<-40&&c>0?c:c-1)});
+$('pFs').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();goTo(curPage()+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(curPage()-1)}});
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pUI()})},{passive:true});
+pUI();
 
 if(GL)requestAnimationFrame(loop);
 }
