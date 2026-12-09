@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometria no espaço</title>
+<meta name="claude:search" content="Site explicativo de Matemática A do 10.º ano sobre referenciais no espaço: coordenadas de pontos, sólidos num referencial Oxyz, planos paralelos aos planos coordenados, retas paralelas aos eixos e condições de faces e arestas. Fundo preto com figuras 3D animadas que se podem rodar, controlos para mover pontos, planos e retas, resumo e exercícios com soluções. Também imprime numa versão branca e estática para PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, dramatic: a dark studio where the maths floats in light
+   IDEA a lit architectural maquette in a black room: every idea is a small 3D model you can turn in your hands
+   PICTURE a rotating cube on the Oxyz axes; each section has its own live model (point, solids, planes, building, lines, faces)
+   COLOUR black ground, warm white ink; x coral, y green, z blue (the same code everywhere), pink for the point or line that matters
+   TYPE Archivo 800 for titles + Inter for text
+   LAYOUT hero 3D full-bleed with title bottom-left; sections text + model side by side, stacked below 860px; print = white, static SVG figures */
+:root{color-scheme:dark;--bg:#050506;--ink:#f2f1ec;--mute:#a4a49c;--line:#26262b;--panel:#0d0d10;--x:#ff6b57;--y:#3ddc97;--z:#5b9dff;--acc:#ff4fa3;--E:#e9e9e3;--dim:#5d5d63;--sol:#9fb4ff;--bld:#d9d6cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:800;margin-bottom:18px}
+h3{font-size:21px;font-weight:600;margin:26px 0 8px}
+p{margin:0 0 14px;max-width:64ch}
+b,strong{font-weight:600}
+.cx{color:var(--x)}.cy{color:var(--y)}.cz{color:var(--z)}.ca{color:var(--acc)}.mu{color:var(--mute)}
+.nw{white-space:nowrap}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;padding:9px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:#ffffff12;outline:none}
+.hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:end;background:radial-gradient(ellipse at 62% 42%,#1a1a26 0%,#09090c 48%,var(--bg) 75%);overflow:hidden}
+.hero .fig{position:absolute;inset:0;border:0;border-radius:0;background:none;min-height:0}
+.hero .txt{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,7vw,90px);max-width:1240px;width:100%;margin:0 auto;pointer-events:none}
+.hero h1{font-size:clamp(54px,9.5vw,128px);font-weight:800;line-height:.95;max-width:9ch}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:20px 0 0;max-width:40ch}
+.hero .key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;font-weight:600}
+.hero .key span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:currentColor;vertical-align:middle;margin-right:8px}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:start}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.stick{position:sticky;top:76px}
+@media(max-width:860px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}.stick{position:static}.split.rev>.figcol{order:-1}}
+.fig{position:relative;min-height:440px;border-radius:20px;background:radial-gradient(circle at 50% 42%,#17171e,#070708 72%);border:1px solid var(--line);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.fig.tall{min-height:540px}
+.fig:active{cursor:grabbing}
+.fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.fig svg.fb{display:none;position:absolute;inset:0;width:100%;height:100%;color:var(--ink);padding:14px}
+.nogl .fig svg.fb{display:block}
+.lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;font:600 14px/1 Inter,system-ui,sans-serif;white-space:nowrap;text-shadow:0 0 6px #000,0 0 3px #000,0 0 1px #000;will-change:transform}
+.lb.big{font-size:17px;font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.ctrl{display:grid;gap:14px;margin:18px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:600 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button:hover,.btn:hover{background:#ffffff1c}
+.seg button:focus-visible,.btn:focus-visible,input[type=range]:focus-visible,.facelist button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rng{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;align-items:center;gap:12px;font-weight:600}
+.rng output{text-align:right;font-variant-numeric:tabular-nums;font-size:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;--c:var(--ink)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--c) 45%,#222)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--c) 45%,#222)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--c);margin-top:-10px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--c)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.readout{font:800 clamp(34px,5vw,58px)/1.05 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.where{font-size:16px;color:var(--ink);background:#ffffff0a;border-radius:12px;padding:12px 14px;margin:0}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.steps li i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#ffffff10;border:2px solid currentColor}
+.coords{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:6px 14px;font-variant-numeric:tabular-nums;font-weight:500;margin:10px 0 0;padding:0;list-style:none}
+.coords b{color:var(--acc)}
+.calc{font-size:17px;line-height:1.9;margin:10px 0 0}
+.facelist{display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
+.facelist button{width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.facelist button:hover{background:#ffffff14}
+.facelist button[aria-pressed=true]{border-color:var(--ink);background:#ffffff18}
+.facelist .eq{font:700 17px/1 Archivo,Inter,sans-serif;white-space:nowrap}
+.facelist small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:19px}
+.card .big{font:800 26px/1.15 Archivo,Inter,sans-serif;margin:4px 0 8px;white-space:nowrap}
+.card p{font-size:15.5px;margin:0}
+.tbl{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+tr:last-child td{border-bottom:0}
+td.f{font-weight:700;white-space:nowrap}
+.ex{counter-reset:ex;list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.ex>li{counter-increment:ex;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 64px;position:relative}
+.ex>li::before{content:counter(ex);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--ink);color:var(--bg)}
+.ex p{margin:0 0 6px}
+.sol{margin-top:26px;columns:2 320px;column-gap:40px}
+.sol p{break-inside:avoid;font-size:15.5px}
+.printonly{display:none}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gal figure{margin:0;break-inside:avoid}
+.gal svg{width:100%;height:auto;color:var(--ink)}
+.gal figcaption{font-size:10pt;text-align:center}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+footer p{max-width:none}
+@media(max-width:600px){.fig{min-height:360px}.fig.tall{min-height:420px}.rng{grid-template-columns:4.6em minmax(0,1fr) 2.4em}th,td{padding:10px 10px}table{font-size:14px}.ex>li{padding-left:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{size:A4;margin:15mm 14mm}
+  :root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#444;--line:#cfcfcf;--panel:#fff;--x:#d23a26;--y:#12925a;--z:#1f5fd6;--acc:#c0136a;--E:#1b1b1b;--dim:#9a9a9a;--sol:#5a74e0;--bld:#555}
+  body{background:#fff;color:#111;font-size:10.5pt;line-height:1.45}
+  nav,.ctrl,.hint,.lbls,.fig canvas,.screen,.noprint{display:none!important}
+  .band{padding:6mm 0}
+  .hero{min-height:0;background:none;display:block}
+  .hero .txt{padding:0}
+  .hero h1{font-size:40pt;max-width:none}
+  .hero .fig{position:relative;height:auto}
+  .fig{min-height:0!important;background:none;border:0;border-radius:0;overflow:visible;break-inside:avoid}
+  .fig svg.fb{display:block;position:static;width:100%;height:auto;max-height:72mm;padding:0}
+  .printonly{display:block}
+  h2{font-size:22pt;margin-bottom:8px}
+  h3{font-size:13pt;margin:12px 0 4px}
+  section.band{break-before:page}
+  .split,.split.rev{grid-template-columns:minmax(0,1fr);gap:4mm}
+  .split.rev>.figcol{order:0}
+  .stick{position:static}
+  .panel,.card,.ex>li,.facelist li,tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  #faces .figcol{order:-1}
+  #faces .fig svg.fb{max-height:56mm}
+  #resumo td,#resumo th{padding:6px 10px}
+  .facelist{gap:4px;margin:8px 0}
+  .facelist button{padding:6px 10px}
+  .panel,.card,.ex>li,.tbl{border-color:#bbb}
+  .readout{font-size:22pt}
+  .where{background:#f2f2f2}
+  .facelist button{border-color:#ccc;background:#fff}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="topo">
+  <div class="fig" id="vHero" aria-label="Cubo a rodar num referencial Oxyz"></div>
+  <div class="txt">
+    <h1>Geometria no espaço</h1>
+    <p class="sub">Referenciais no espaço para Matemática A, 10.º ano. Pontos, sólidos, planos e retas em modelos 3D que podes rodar com o dedo ou com o rato.</p>
+    <div class="key"><span class="cx">eixo Ox · abcissa</span><span class="cy">eixo Oy · ordenada</span><span class="cz">eixo Oz · cota</span></div>
+  </div>
+</header>
+
+<nav aria-label="Secções"><div class="wrap">
+  <a href="#referencial">Referencial</a><a href="#coordenadas">Coordenadas</a><a href="#solidos">Sólidos</a><a href="#planos">Planos</a><a href="#predio">Prédio</a><a href="#retas">Retas</a><a href="#faces">Faces e arestas</a><a href="#resumo">Resumo</a><a href="#praticar">Praticar</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="referencial"><div class="wrap split">
+  <div>
+    <h2>O referencial Oxyz</h2>
+    <p>No plano bastavam dois eixos. No espaço precisamos de <b>três eixos</b>, perpendiculares dois a dois, que se cruzam num ponto <b>O</b>, a <b>origem</b>. Quando os eixos têm a mesma unidade de comprimento, o referencial diz-se <b>ortonormado</b> (o. n.).</p>
+    <ul class="steps">
+      <li><i class="cx">x</i><div><b class="cx">Eixo Ox</b>, o eixo das abcissas. Na figura vem na nossa direção, para a frente e para a esquerda.</div></li>
+      <li><i class="cy">y</i><div><b class="cy">Eixo Oy</b>, o eixo das ordenadas. Vai para a direita.</div></li>
+      <li><i class="cz">z</i><div><b class="cz">Eixo Oz</b>, o eixo das cotas. Sobe na vertical.</div></li>
+    </ul>
+    <p>Cada par de eixos define um <b>plano coordenado</b>: o plano <b>xOy</b> (o "chão"), o plano <b>xOz</b> e o plano <b>yOz</b> (as duas "paredes"). Pensa no canto de uma sala: o chão e duas paredes encontram-se num ponto, que é a origem.</p>
+    <p class="hint">Arrasta a figura para a rodar.</p>
+  </div>
+  <div class="figcol"><div class="fig" id="vRef" aria-label="Os três eixos e os três planos coordenados"></div></div>
+</div></section>
+
+<section class="band" id="coordenadas"><div class="wrap split rev">
+  <div class="figcol stick"><div class="fig tall" id="vCoord" aria-label="Ponto P e o caminho desde a origem"></div></div>
+  <div>
+    <h2>Coordenadas de um ponto</h2>
+    <p>Para chegar a um ponto <b>P</b> a partir da origem, fazemos sempre o mesmo caminho em três passos. Os números de cada passo são as <b>coordenadas</b> de P.</p>
+    <ul class="steps">
+      <li><i class="cx">a</i><div>Anda <b class="cx">a</b> unidades na direção de <b>Ox</b>. O número <b class="cx">a</b> é a <b>abcissa</b> de P.</div></li>
+      <li><i class="cy">b</i><div>Anda <b class="cy">b</b> unidades na direção de <b>Oy</b>. O número <b class="cy">b</b> é a <b>ordenada</b> de P.</div></li>
+      <li><i class="cz">c</i><div>Sobe (ou desce, se for negativo) <b class="cz">c</b> unidades na direção de <b>Oz</b>. O número <b class="cz">c</b> é a <b>cota</b> de P.</div></li>
+    </ul>
+    <p>Escreve-se <b>P(<span class="cx">a</span>, <span class="cy">b</span>, <span class="cz">c</span>)</b>, sempre por esta ordem. Este terno ordenado chama-se <b>coordenadas do ponto P</b>.</p>
+    <div class="panel">
+      <div class="readout" id="coordOut">P(3, 4, 2)</div>
+      <p class="where" id="coordWhere"></p>
+      <div class="ctrl">
+        <div class="rng"><label for="ra" class="cx">abcissa</label><input id="ra" type="range" min="-4" max="4" step="1" value="3" style="--c:var(--x)"><output id="oa" class="cx">3</output></div>
+        <div class="rng"><label for="rb" class="cy">ordenada</label><input id="rb" type="range" min="-4" max="4" step="1" value="4" style="--c:var(--y)"><output id="ob" class="cy">4</output></div>
+        <div class="rng"><label for="rc" class="cz">cota</label><input id="rc" type="range" min="-4" max="4" step="1" value="2" style="--c:var(--z)"><output id="oc" class="cz">2</output></div>
+        <div class="seg" id="presets" aria-label="Pontos de exemplo"></div>
+      </div>
+    </div>
+    <h3>Outra forma de ver: o paralelepípedo</h3>
+    <p>Se construirmos um paralelepípedo em que <b>[OP]</b> é a diagonal espacial, as projeções ortogonais de P sobre os eixos Ox, Oy e Oz são os pontos <b>P<sub>x</sub></b>, <b>P<sub>y</sub></b> e <b>P<sub>z</sub></b>, que ficam nos números <span class="cx">a</span>, <span class="cy">b</span> e <span class="cz">c</span> de cada eixo. Os planos que passam em P e são perpendiculares aos eixos cortam-nos exatamente nesses pontos.</p>
+    <p><b>Truque rápido:</b> se uma coordenada é 0, o ponto está num plano coordenado. Se duas são 0, está num eixo. Experimenta C(0, 2, 0) nos botões acima.</p>
+  </div>
+</div></section>
+
+<section class="band" id="solidos"><div class="wrap split">
+  <div>
+    <h2>Sólidos no referencial</h2>
+    <p>Quando um sólido tem faces nos planos coordenados, as coordenadas dos vértices descobrem-se quase sem contas: cada vértice é uma combinação das medidas das arestas.</p>
+    <div class="ctrl noprint"><div class="seg" id="solBtns" aria-label="Escolher sólido"></div>
+      <div class="seg"><button type="button" id="solCoords" aria-pressed="true">Mostrar coordenadas na figura</button></div>
+    </div>
+    <div class="panel screen" id="solInfo" aria-live="polite"></div>
+    <div class="cards">
+      <div class="card"><h3>Volume do prisma</h3><div class="big">V = A<sub>base</sub> × h</div><p>Serve para cubos, paralelepípedos e prismas oblíquos.</p></div>
+      <div class="card"><h3>Volume da pirâmide</h3><div class="big">V = ⅓ × A<sub>base</sub> × h</div><p>Um terço do prisma com a mesma base e a mesma altura.</p></div>
+    </div>
+  </div>
+  <div class="figcol stick screen"><div class="fig tall" id="vSol" aria-label="Sólido escolhido no referencial"></div><p class="hint">Arrasta para rodar e ver os vértices escondidos.</p></div>
+  <div class="printonly" id="solPrint" style="grid-column:1/-1"></div>
+</div></section>
+
+<section class="band" id="planos"><div class="wrap split rev">
+  <div class="figcol stick screen"><div class="fig tall" id="vPlane" aria-label="Plano paralelo a um plano coordenado"></div></div>
+  <div>
+    <h2>Planos paralelos aos planos coordenados</h2>
+    <p>Um plano paralelo a um plano coordenado tem uma propriedade muito simples: <b>todos os seus pontos têm uma coordenada igual</b>. Essa coordenada fixa dá a equação do plano.</p>
+    <div class="panel">
+      <div class="readout" id="planeOut">z = 2</div>
+      <p class="where" id="planeWhere"></p>
+      <div class="ctrl">
+        <div class="seg" id="planeBtns" aria-label="Tipo de plano"></div>
+        <div class="rng"><label for="rp" id="rpL">valor</label><input id="rp" type="range" min="-3" max="3" step="1" value="2"><output id="op">2</output></div>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Paralelo ao plano</th><th>Equação</th><th>Todos os pontos têm</th><th>O próprio plano</th></tr></thead>
+      <tbody>
+        <tr><td>xOy</td><td class="f cz">z = c</td><td>a mesma cota, c</td><td class="f">xOy: z = 0</td></tr>
+        <tr><td>xOz</td><td class="f cy">y = b</td><td>a mesma ordenada, b</td><td class="f">xOz: y = 0</td></tr>
+        <tr><td>yOz</td><td class="f cx">x = a</td><td>a mesma abcissa, a</td><td class="f">yOz: x = 0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint" style="margin-top:14px">Repara nos pontos marcados no plano: muda tudo menos uma coordenada.</p>
+  </div>
+  <div class="printonly" id="planePrint" style="grid-column:1/-1"></div>
+</div></section>
+
+<section class="band" id="predio"><div class="wrap split">
+  <div>
+    <h2>Exemplo: o prédio</h2>
+    <p>Em arquitetura faz-se um modelo 3D do edifício e observa-se segundo vários planos. Neste modelo a unidade é o metro: o prédio tem <b>9 m</b> de frente a trás (<span class="cx">Ox</span>), <b>8 m</b> de largura (<span class="cy">Oy</span>) e <b>15 m</b> de altura (<span class="cz">Oz</span>). Toca numa face para ver o plano que a contém.</p>
+    <ul class="facelist" id="faceList"></ul>
+  </div>
+  <div class="figcol stick"><div class="fig tall" id="vBld" aria-label="Modelo do prédio com o plano escolhido"></div></div>
+</div></section>
+
+<section class="band" id="retas"><div class="wrap split rev">
+  <div class="figcol stick screen"><div class="fig tall" id="vLine" aria-label="Reta como interseção de dois planos"></div></div>
+  <div>
+    <h2>Retas paralelas aos eixos coordenados</h2>
+    <p>Dois planos não paralelos cortam-se numa <b>reta</b>. Se cada plano for paralelo a um plano coordenado, a reta de interseção é <b>paralela a um eixo</b>. Os pontos dessa reta têm <b>duas coordenadas fixas</b>; só a terceira varia.</p>
+    <div class="panel">
+      <div class="readout" id="lineOut">y = 2 ∧ z = 3</div>
+      <p class="where" id="lineWhere"></p>
+      <div class="ctrl">
+        <div class="seg" id="lineBtns" aria-label="Eixo a que a reta é paralela"></div>
+        <div class="rng"><label for="rl1" id="rl1L">y =</label><input id="rl1" type="range" min="-3" max="3" step="1" value="2"><output id="ol1">2</output></div>
+        <div class="rng"><label for="rl2" id="rl2L">z =</label><input id="rl2" type="range" min="-3" max="3" step="1" value="3"><output id="ol2">3</output></div>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Reta paralela a</th><th>Condição</th><th>Interseta</th></tr></thead>
+      <tbody>
+        <tr><td class="cx">Ox</td><td class="f">y = b ∧ z = c</td><td>o plano yOz em (0, b, c)</td></tr>
+        <tr><td class="cy">Oy</td><td class="f">x = a ∧ z = c</td><td>o plano xOz em (a, 0, c)</td></tr>
+        <tr><td class="cz">Oz</td><td class="f">x = a ∧ y = b</td><td>o plano xOy em (a, b, 0)</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Os próprios eixos</h3>
+    <p>Os eixos também são interseções de planos coordenados: <b class="cx nw">Ox: y = 0 ∧ z = 0</b>, <b class="cy nw">Oy: x = 0 ∧ z = 0</b> e <b class="cz nw">Oz: x = 0 ∧ y = 0</b>.</p>
+  </div>
+  <div class="printonly" id="linePrint" style="grid-column:1/-1"></div>
+</div></section>
+
+<section class="band" id="faces"><div class="wrap split">
+  <div>
+    <h2>Faces e arestas definidas por condições</h2>
+    <p>Um <b>plano</b> não tem fim, mas uma <b>face</b> sim. Para descrever só a face, juntamos à equação do plano os <b>intervalos</b> onde variam as outras duas coordenadas. Para uma <b>aresta</b>, juntamos à condição da reta o intervalo da coordenada que varia.</p>
+    <p>Paralelepípedo retângulo [ABCDEFGH] com duas faces em planos coordenados, C(3, 2, −1) e distância 4 entre os planos ABC e EFG. Então a face de cima tem cota −1 + 4 = 3.</p>
+    <ul class="facelist" id="pfList"></ul>
+  </div>
+  <div class="figcol stick"><div class="fig tall" id="vFace" aria-label="Paralelepípedo com a face ou aresta escolhida destacada"></div><p class="hint">Toca numa face ou aresta da lista.</p></div>
+</div></section>
+
+<section class="band" id="resumo"><div class="wrap">
+  <h2>Resumo para estudar</h2>
+  <p>Tudo numa página. Se perceberes esta tabela, percebeste a matéria.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Objeto</th><th>Como se escreve</th><th>O que quer dizer</th></tr></thead>
+    <tbody>
+      <tr><td>Ponto</td><td class="f">P(<span class="cx">a</span>, <span class="cy">b</span>, <span class="cz">c</span>)</td><td>abcissa <span class="cx">a</span>, ordenada <span class="cy">b</span>, cota <span class="cz">c</span>, sempre por esta ordem</td></tr>
+      <tr><td>Ponto num plano coordenado</td><td class="f">(a, b, 0), (a, 0, c), (0, b, c)</td><td>uma coordenada é 0: está em xOy, xOz ou yOz</td></tr>
+      <tr><td>Ponto num eixo</td><td class="f">(a, 0, 0), (0, b, 0), (0, 0, c)</td><td>duas coordenadas são 0: está em Ox, Oy ou Oz</td></tr>
+      <tr><td>Plano paralelo a xOy</td><td class="f cz">z = c</td><td>todos os pontos têm cota c (xOy é z = 0)</td></tr>
+      <tr><td>Plano paralelo a xOz</td><td class="f cy">y = b</td><td>todos os pontos têm ordenada b (xOz é y = 0)</td></tr>
+      <tr><td>Plano paralelo a yOz</td><td class="f cx">x = a</td><td>todos os pontos têm abcissa a (yOz é x = 0)</td></tr>
+      <tr><td>Reta paralela a Ox</td><td class="f">y = b ∧ z = c</td><td>interseta yOz em (0, b, c)</td></tr>
+      <tr><td>Reta paralela a Oy</td><td class="f">x = a ∧ z = c</td><td>interseta xOz em (a, 0, c)</td></tr>
+      <tr><td>Reta paralela a Oz</td><td class="f">x = a ∧ y = b</td><td>interseta xOy em (a, b, 0)</td></tr>
+      <tr><td>Eixos</td><td class="f">Ox: y = 0 ∧ z = 0</td><td>Oy: x = 0 ∧ z = 0 &nbsp;·&nbsp; Oz: x = 0 ∧ y = 0</td></tr>
+      <tr><td>Face (exemplo)</td><td class="f">z = 3 ∧ 0 ≤ x ≤ 3 ∧ 0 ≤ y ≤ 2</td><td>equação do plano e intervalos das outras duas coordenadas</td></tr>
+      <tr><td>Aresta (exemplo)</td><td class="f">x = 3 ∧ z = 3 ∧ 0 ≤ y ≤ 2</td><td>condição da reta e intervalo da coordenada que varia</td></tr>
+      <tr><td>Volumes</td><td class="f">V = A<sub>b</sub> × h &nbsp;·&nbsp; V = ⅓ A<sub>b</sub> × h</td><td>prisma e pirâmide; a altura h é muitas vezes uma cota</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="praticar"><div class="wrap">
+  <h2>Praticar</h2>
+  <p>Resolve primeiro no caderno. As soluções estão no fim. Usa as figuras acima para confirmar.</p>
+  <ol class="ex">
+    <li><p>Considera os pontos P(5, −1, 3), Q(0, −4, 0), R(2, 0, −3) e S(0, 0, 0).</p><p>a) Indica a abcissa, a ordenada e a cota de P.</p><p>b) Diz onde se situa cada um dos pontos Q, R e S (num eixo, num plano coordenado ou na origem).</p></li>
+    <li><p>O cubo [OABCDEFG] tem aresta 3. Os vértices A, C e E pertencem aos semieixos positivos Ox, Oy e Oz, respetivamente (como no cubo da secção Sólidos). Escreve as coordenadas de todos os vértices.</p></li>
+    <li><p>Escreve uma equação do plano que passa no ponto T(2, −5, 7) e é paralelo ao plano: a) xOy; b) xOz; c) yOz.</p></li>
+    <li><p>Define por uma condição a reta que passa em U(1, 4, −2) e é paralela ao eixo Oz. Em que ponto interseta o plano xOy?</p></li>
+    <li><p>A reta <i>r</i> é definida por y = 2 ∧ z = −1. A que eixo é paralela? Em que ponto interseta o plano yOz?</p></li>
+    <li><p>Um paralelepípedo retângulo tem três faces nos planos coordenados e o vértice oposto à origem é G(4, 2, 6).</p><p>a) Calcula o volume do paralelepípedo.</p><p>b) Escreve as equações dos planos das três faces que não contêm a origem.</p><p>c) Define por uma condição a face de cima.</p></li>
+    <li><p>Uma pirâmide tem base quadrada de lado 3 contida no plano xOy e 15 unidades cúbicas de volume. O vértice V tem cota positiva. Determina a cota de V.</p></li>
+  </ol>
+  <h3>Soluções</h3>
+  <div class="sol">
+    <p><b>1.</b> a) Abcissa 5, ordenada −1, cota 3. b) Q está no eixo Oy (duas coordenadas nulas); R está no plano xOz (ordenada nula); S é a origem.</p>
+    <p><b>2.</b> O(0, 0, 0), A(3, 0, 0), B(3, 3, 0), C(0, 3, 0), D(0, 3, 3), E(0, 0, 3), F(3, 0, 3), G(3, 3, 3).</p>
+    <p><b>3.</b> a) z = 7; b) y = −5; c) x = 2.</p>
+    <p><b>4.</b> x = 1 ∧ y = 4. Interseta o plano xOy no ponto (1, 4, 0).</p>
+    <p><b>5.</b> É paralela ao eixo Ox (só a abcissa varia). Interseta o plano yOz em (0, 2, −1).</p>
+    <p><b>6.</b> a) V = 4 × 2 × 6 = 48 unidades cúbicas. b) x = 4, y = 2 e z = 6. c) z = 6 ∧ 0 ≤ x ≤ 4 ∧ 0 ≤ y ≤ 2.</p>
+    <p><b>7.</b> 15 = ⅓ × 3² × h ⇔ 15 = 3h ⇔ h = 5. A cota de V é 5.</p>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Matemática A, 10.º ano · Referenciais no espaço. Para guardar em PDF: abre a página no navegador e escolhe Imprimir e depois Guardar como PDF. A versão impressa sai em fundo branco, com as figuras estáticas e todas as variantes dos sólidos, planos e retas.</p>
+</div></footer>
+
+<script src="three.min.js"></script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const GL=(()=>{try{if(!window.THREE)return false;const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}})();
+if(!GL)document.documentElement.classList.add('nogl');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=getComputedStyle(document.documentElement);
+const TOK=['x','y','z','acc','E','dim','mute','ink','sol','bld'];
+const col3=t=>TOK.includes(t)?(css.getPropertyValue('--'+t).trim()||'#fff'):t;
+const colS=t=>TOK.includes(t)?`var(--${t})`:t;
+const f=n=>(n<0?'−':'')+Math.abs(n);
+const fp=p=>`(${p.map(f).join(', ')})`;
+const AX=['x','y','z'];
+
+const seg=(a,b,col='E',o={})=>({t:'seg',a,b,col,dash:!!o.dash,w:o.w||0,hid:!!o.hid});
+const poly=(pts,col,op=.22,edge)=>({t:'poly',pts,col,op,edge});
+const box=(a,b,col,op=.14,edge='E')=>({t:'box',a,b,col,op,edge});
+const pt=(p,col='acc',r=1)=>({t:'pt',p,col,r});
+const lab=(p,text,col='ink',o={})=>({t:'lab',p,text,col,dx:o.dx||0,dy:o.dy||0,out:o.out||null,big:!!o.big});
+const axes=(L,o={})=>({t:'axes',L:Array.isArray(L)?L:[L,L,L],N:o.N,ticks:!!o.ticks,planes:!!o.planes});
+
+function expand(items){
+  const out=[];
+  for(const it of items){
+    if(it.t!=='axes'){out.push(it);continue}
+    const L=it.L,N=it.N||L.map(v=>v*.5);
+    if(it.planes){
+      const s=Math.min(...L)*.85;
+      out.push(poly([[0,0,0],[s,0,0],[s,s,0],[0,s,0]],'z',.12));
+      out.push(poly([[0,0,0],[s,0,0],[s,0,s],[0,0,s]],'y',.12));
+      out.push(poly([[0,0,0],[0,s,0],[0,s,s],[0,0,s]],'x',.12));
+      out.push(lab([s*.7,s*.7,0],'xOy','z',{big:1}),lab([s*.7,0,s*.75],'xOz','y',{big:1}),lab([0,s*.7,s*.75],'yOz','x',{big:1}));
+    }
+    AX.forEach((k,i)=>{
+      const e=v=>{const p=[0,0,0];p[i]=v;return p};
+      if(N[i]>0)out.push(seg(e(-N[i]),e(0),'dim',{dash:1}));
+      out.push(seg(e(0),e(L[i]),k,{w:1.4}));
+      out.push({t:'arr',p:e(L[i]),i,col:k});
+      out.push(lab(e(L[i]*1.08),k,k,{big:1}));
+      if(it.ticks){const j=i===1?0:1;for(let n=-Math.floor(N[i]);n<=L[i]-.6;n++){if(!n)continue;const a=e(n),b=e(n);a[j]-=.09;b[j]+=.09;out.push(seg(a,b,k))}}
+    });
+    out.push(lab([0,0,0],'O','mute',{dx:-12,dy:12}));
+  }
+  return out;
+}
+function allPts(items){
+  const P=[];
+  for(const it of items){
+    if(it.t==='seg')P.push(it.a,it.b);
+    else if(it.t==='poly')P.push(...it.pts);
+    else if(it.t==='box')P.push(it.a,it.b);
+    else if(it.p)P.push(it.p);
+  }
+  return P;
+}
+const corners=(a,b)=>{const r=[];for(const x of [a[0],b[0]])for(const y of [a[1],b[1]])for(const z of [a[2],b[2]])r.push([x,y,z]);return r};
+const boxFaces=(a,b)=>{const[x0,y0,z0]=a,[x1,y1,z1]=b;return[[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],[[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]]};
+const boxEdges=(a,b)=>{const c=corners(a,b),E=[];for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){let d=0;for(let k=0;k<3;k++)if(c[i][k]!==c[j][k])d++;if(d===1)E.push([c[i],c[j]])}return E};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const parts=t=>Array.isArray(t)?t:[[t,null]];
+
+/* ---------- SVG (fallback + print) ---------- */
+const pr=p=>[p[1]-.52*p[0],-p[2]+.36*p[0]];
+function drawSVG(svg,raw){
+  const items=expand(raw),P=allPts(items).map(pr);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[a,b]of P){x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
+  const k=420/Math.max(x1-x0,y1-y0,1),pad=36;
+  const X=p=>((pr(p)[0]-x0)*k+pad).toFixed(1),Y=p=>((pr(p)[1]-y0)*k+pad).toFixed(1);
+  const W=(x1-x0)*k+2*pad,H=(y1-y0)*k+2*pad;
+  let s='',L='';
+  const path=(pts,fill,op,stroke)=>`<path d="M${pts.map(p=>X(p)+' '+Y(p)).join('L')}Z" style="fill:${colS(fill)};fill-opacity:${op};stroke:${stroke?colS(stroke):'none'};stroke-width:1.2"/>`;
+  for(const it of items){
+    if(it.t==='poly')s+=path(it.pts,it.col,Math.min(it.op*1.1,.6),it.edge);
+    if(it.t==='box'){
+      for(const F of boxFaces(it.a,it.b))s+=path(F,it.col,it.op*.7);
+      const hidC=[Math.min(it.a[0],it.b[0]),Math.min(it.a[1],it.b[1]),Math.min(it.a[2],it.b[2])];
+      for(const[a,b]of boxEdges(it.a,it.b)){const h=[a,b].some(q=>q.every((v,i)=>v===hidC[i]));s+=`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" style="stroke:${colS(it.edge)};stroke-width:1.3${h?';stroke-dasharray:5 4;opacity:.6':''}"/>`}
+    }
+  }
+  for(const it of items){
+    if(it.t==='seg')s+=`<line x1="${X(it.a)}" y1="${Y(it.a)}" x2="${X(it.b)}" y2="${Y(it.b)}" style="stroke:${colS(it.col)};stroke-width:${it.w?1.6+it.w:1.3}${it.dash||it.hid?';stroke-dasharray:5 4':''}${it.hid?';opacity:.6':''}" stroke-linecap="round"/>`;
+    if(it.t==='arr'){const tip=it.p,b=[...tip];b[it.i]-=.01;const tx=+X(tip),ty=+Y(tip);let dx=tx-X(b),dy=ty-Y(b);const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;const l=11,w=5;s+=`<path d="M${tx} ${ty}L${(tx-dx*l-dy*w).toFixed(1)} ${(ty-dy*l+dx*w).toFixed(1)}L${(tx-dx*l+dy*w).toFixed(1)} ${(ty-dy*l-dx*w).toFixed(1)}Z" style="fill:${colS(it.col)}"/>`}
+  }
+  for(const it of items){
+    if(it.t==='pt')s+=`<circle cx="${X(it.p)}" cy="${Y(it.p)}" r="${4.5*it.r}" style="fill:${colS(it.col)}"/>`;
+    if(it.t==='lab'){
+      let x=+X(it.p)+it.dx,y=+Y(it.p)+it.dy;
+      if(it.out){const ox=+X(it.out),oy=+Y(it.out);let dx=x-ox,dy=y-oy;const m=Math.hypot(dx,dy)||1;x+=dx/m*18;y+=dy/m*18}
+      const tx=parts(it.text).map(([t,c])=>`<tspan${c?` style="fill:${colS(c)}"`:''}>${esc(t)}</tspan>`).join('');
+      L+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" style="fill:${colS(it.col)};font:${it.big?'700 17px':'600 14px'} Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${tx}</text>`;
+    }
+  }
+  svg.setAttribute('viewBox',`0 0 ${W.toFixed(0)} ${H.toFixed(0)}`);
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  svg.innerHTML=s+L;
+}
+function staticSVG(build){const s=document.createElementNS(NS,'svg');s.setAttribute('role','img');drawSVG(s,build());return s}
+
+/* ---------- three.js views ---------- */
+const V3=p=>new THREE.Vector3(p[1],p[2],p[0]);
+const views=[];
+class View{
+  constructor(el,build,o={}){
+    this.el=el;this.build=build;this.o=o;
+    this.svg=document.createElementNS(NS,'svg');this.svg.classList.add('fb');this.svg.setAttribute('aria-hidden','true');el.appendChild(this.svg);
+    this.th=o.th??.62;this.ph=o.ph??1.02;this.t=0;this.last=-1e9;this.vis=false;
+    if(GL){
+      const r=this.r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+      r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setClearColor(0x000000,0);
+      el.appendChild(r.domElement);
+      this.sc=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(34,1,.1,2000);
+      this.sc.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(5,9,7);this.sc.add(dl);
+      this.g=new THREE.Group();this.sc.add(this.g);
+      if(o.stars){const n=900,a=new Float32Array(n*3);let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++){const u=rnd()*2-1,t=rnd()*6.283,R=40+rnd()*60,q=Math.sqrt(1-u*u);a[i*3]=R*q*Math.cos(t);a[i*3+1]=R*u;a[i*3+2]=R*q*Math.sin(t)}const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(a,3));this.sc.add(new THREE.Points(gm,new THREE.PointsMaterial({color:0xffffff,size:.18,transparent:true,opacity:.55})))}
+      this.lb=document.createElement('div');this.lb.className='lbls';el.appendChild(this.lb);
+      this.labels=[];this.ctr=new THREE.Vector3();this.ctrT=new THREE.Vector3();this.d=0;this.dT=10;
+      const ro=new ResizeObserver(()=>this.size());ro.observe(el);this.ro=ro;
+      let px=0,py=0,dn=false;
+      el.addEventListener('pointerdown',e=>{dn=true;px=e.clientX;py=e.clientY;this.last=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}});
+      el.addEventListener('pointermove',e=>{if(!dn)return;this.th-=(e.clientX-px)*.008;this.ph=Math.min(1.5,Math.max(.25,this.ph-(e.clientY-py)*.006));px=e.clientX;py=e.clientY;this.last=performance.now()});
+      const up=()=>{dn=false;this.last=performance.now()};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+      const io=new IntersectionObserver(es=>{for(const x of es)this.vis=x.isIntersecting});io.observe(el);this.io=io;
+    }
+    this.refresh(true);views.push(this);
+  }
+  size(){const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.r.setSize(w,h,false);this.cam.aspect=w/h;if(this.o.shift){if(w>900)this.cam.setViewOffset(w,h,-w*.2,h*.04,w,h);else this.cam.setViewOffset(w,h,0,h*.2,w,h)}this.cam.updateProjectionMatrix();this.W=w;this.H=h}
+  refresh(first){
+    const raw=this.build();drawSVG(this.svg,raw);
+    if(!GL)return;
+    const items=expand(raw);
+    for(const c of [...this.g.children]){this.g.remove(c);if(c.geometry)c.geometry.dispose();if(c.material)c.material.dispose()}
+    this.lb.innerHTML='';this.labels=[];
+    const P=allPts(items);const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+    for(const p of P)for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}
+    const c=[0,1,2].map(i=>(mn[i]+mx[i])/2),R=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])/2;
+    const sc=Math.max(R/6,.5);this.ctrT.copy(V3(c));this.dT=R/Math.sin(17*Math.PI/180)*(this.o.zoom||.82);
+    if(first){this.ctr.copy(this.ctrT);this.d=this.dT}
+    const M=(col,op)=>new THREE.MeshLambertMaterial({color:col3(col),transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false});
+    const cyl=(a,b,r,col)=>{const A=V3(a),B=V3(b),d=B.clone().sub(A),l=d.length();if(l<1e-6)return;const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,10),new THREE.MeshBasicMaterial({color:col3(col)}));m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());this.g.add(m)};
+    const fan=(pts,col,op)=>{const a=[];for(let i=1;i<pts.length-1;i++)for(const q of [pts[0],pts[i],pts[i+1]]){const v=V3(q);a.push(v.x,v.y,v.z)}const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute(a,3));gm.computeVertexNormals();const m=new THREE.Mesh(gm,M(col,op));m.renderOrder=2;this.g.add(m)};
+    const line=(a,b,col,dash)=>{const gm=new THREE.BufferGeometry().setFromPoints([V3(a),V3(b)]);const mt=dash?new THREE.LineDashedMaterial({color:col3(col),dashSize:.14*sc,gapSize:.1*sc,transparent:true,opacity:.85}):new THREE.LineBasicMaterial({color:col3(col)});const l=new THREE.Line(gm,mt);if(dash)l.computeLineDistances();this.g.add(l)};
+    for(const it of items){
+      if(it.t==='poly'){fan(it.pts,it.col,it.op);if(it.edge)for(let i=0;i<it.pts.length;i++)line(it.pts[i],it.pts[(i+1)%it.pts.length],it.edge)}
+      else if(it.t==='box'){for(const F of boxFaces(it.a,it.b))fan(F,it.col,it.op);for(const[a,b]of boxEdges(it.a,it.b))line(a,b,it.edge)}
+      else if(it.t==='seg'){if(it.w)cyl(it.a,it.b,.022*it.w*sc,it.col);else line(it.a,it.b,it.col,it.dash)}
+      else if(it.t==='arr'){const m=new THREE.Mesh(new THREE.ConeGeometry(.11*sc,.36*sc,16),new THREE.MeshBasicMaterial({color:col3(it.col)}));m.position.copy(V3(it.p));if(it.i===0)m.rotation.x=Math.PI/2;if(it.i===1)m.rotation.z=-Math.PI/2;this.g.add(m)}
+      else if(it.t==='pt'){const m=new THREE.Mesh(new THREE.SphereGeometry(.12*sc*it.r,20,14),new THREE.MeshBasicMaterial({color:col3(it.col)}));m.position.copy(V3(it.p));this.g.add(m)}
+      else if(it.t==='lab'){const d=document.createElement('div');d.className='lb'+(it.big?' big':'');d.style.color=col3(it.col);for(const[t,cc]of parts(it.text)){const sp=document.createElement('span');sp.textContent=t;if(cc)sp.style.color=col3(cc);d.appendChild(sp)}this.lb.appendChild(d);this.labels.push({el:d,v:V3(it.p),out:it.out?V3(it.out):null,dx:it.dx,dy:it.dy})}
+    }
+    if(!this.W)this.size();
+    if(this.W)this.frame(performance.now(),0);
+  }
+  frame(t,dt){
+    if(!this.W)return;
+    const idle=t-this.last>2600;
+    if(idle&&!RM)this.t+=dt;
+    const th=this.th+(this.o.spin?this.t*.00022:.3*Math.sin(this.t*.00045));
+    this.ctr.lerp(this.ctrT,.12);this.d+=(this.dT-this.d)*.12;
+    const s=Math.sin(this.ph),dd=this.d*(this.o.shift&&this.W<=900?1.5:1);
+    this.cam.position.set(this.ctr.x+dd*s*Math.sin(th),this.ctr.y+dd*Math.cos(this.ph),this.ctr.z+dd*s*Math.cos(th));
+    this.cam.lookAt(this.ctr);
+    this.r.render(this.sc,this.cam);
+    const v=new THREE.Vector3();
+    for(const L of this.labels){
+      v.copy(L.v).project(this.cam);let x=(v.x+1)/2*this.W+L.dx,y=(1-v.y)/2*this.H+L.dy;
+      if(L.out){v.copy(L.out).project(this.cam);const ox=(v.x+1)/2*this.W,oy=(1-v.y)/2*this.H;let dx=x-ox,dy=y-oy;const m=Math.hypot(dx,dy)||1;x+=dx/m*16;y+=dy/m*16}
+      L.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
+    }
+  }
+}
+let tp=performance.now();
+function loop(t){const dt=Math.min(t-tp,60);tp=t;for(const v of views)if(v.vis)v.frame(t,dt);requestAnimationFrame(loop)}
+const $=id=>document.getElementById(id);
+const pressed=(wrap,btn)=>{for(const b of wrap.querySelectorAll('button'))b.setAttribute('aria-pressed',b===btn?'true':'false')};
+
+/* ---------- hero ---------- */
+new View($('vHero'),()=>{
+  const a=3,it=[axes([5.4,5.4,5],{N:[2.2,2.2,2.2]})];
+  for(const F of boxFaces([0,0,0],[a,a,a])){const k=[0,1,2].find(i=>F.every(p=>p[i]===F[0][i]));it.push(poly(F,AX[k],.2))}
+  for(const[p,q]of boxEdges([0,0,0],[a,a,a]))it.push(seg(p,q,'E'));
+  it.push(seg([0,0,0],[a,a,a],'acc',{w:1}),pt([a,a,a],'acc',1),lab([a,a,a],'P(3, 3, 3)','acc',{dy:-22,big:1}));
+  return it;
+},{spin:1,stars:1,shift:1,th:.5,ph:1.08,zoom:.66});
+
+/* ---------- referencial ---------- */
+new View($('vRef'),()=>[axes(4.6,{N:[3,3,3],planes:1})],{th:.62,ph:1.05,zoom:.78});
+
+/* ---------- coordenadas ---------- */
+const st={a:3,b:4,c:2};
+const coordBuild=(s=st)=>{
+  const{a,b,c}=s,P=[a,b,c],it=[axes(5,{N:[4.6,4.6,4.6],ticks:1})];
+  if(a&&b&&c)it.push(box([0,0,0],P,'sol',.08,'dim'));
+  if(a)it.push(seg([0,0,0],[a,0,0],'x',{w:2.4}),pt([a,0,0],'x',.8),lab([a,0,0],'Px  '+f(a),'x',{dx:-6,dy:18}));
+  if(b)it.push(seg([a,0,0],[a,b,0],'y',{w:2.4}));
+  if(b&&a)it.push(pt([0,b,0],'y',.8));
+  if(b)it.push(lab([0,b,0],'Py  '+f(b),'y',{dy:18}));
+  if(c)it.push(seg([a,b,0],P,'z',{w:2.4}),pt([0,0,c],'z',.8),lab([0,0,c],'Pz  '+f(c),'z',{dx:-30}));
+  if(a&&b&&c)it.push(seg([0,0,0],P,'acc',{dash:1}));
+  it.push(pt(P,'acc',1.5),lab(P,[['P(',null],[f(a),'x'],[', ',null],[f(b),'y'],[', ',null],[f(c),'z'],[')',null]],'acc',{dy:-24,big:1}));
+  return it;
+};
+const vC=new View($('vCoord'),coordBuild,{th:.6,ph:1.04,zoom:.74});
+const whereTxt=({a,b,c})=>{
+  const z=[a,b,c].filter(v=>v===0).length;
+  if(z===3)return 'P é a própria origem O(0, 0, 0).';
+  if(z===2)return `Duas coordenadas são 0, por isso P está no eixo ${a?'Ox':b?'Oy':'Oz'}.`;
+  if(z===1)return `Uma coordenada é 0, por isso P está no plano coordenado ${!c?'xOy':!b?'xOz':'yOz'}.`;
+  return `Nenhuma coordenada é 0: P não está em nenhum eixo nem em nenhum plano coordenado. ${c>0?'Está acima':'Está abaixo'} do plano xOy.`;
+};
+const coordUI=()=>{
+  $('oa').textContent=f(st.a);$('ob').textContent=f(st.b);$('oc').textContent=f(st.c);
+  $('ra').value=st.a;$('rb').value=st.b;$('rc').value=st.c;
+  $('coordOut').innerHTML=`<span class="ca">P</span>(<span class="cx">${f(st.a)}</span>, <span class="cy">${f(st.b)}</span>, <span class="cz">${f(st.c)}</span>)`;
+  $('coordWhere').textContent=whereTxt(st);vC.refresh();
+};
+[['ra','a'],['rb','b'],['rc','c']].forEach(([id,k])=>$(id).addEventListener('input',e=>{st[k]=+e.target.value;coordUI()}));
+const PRE=[['P',3,4,2],['A',-2,3,4],['B',2,-3,-2],['C',0,2,0],['E',-1,2,2],['F',0,0,2]];
+$('presets').innerHTML=PRE.map(([n,a,b,c],i)=>`<button type="button" data-i="${i}">${n}${fp([a,b,c])}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[,a,bb,c]=PRE[+b.dataset.i];Object.assign(st,{a,b:bb,c});coordUI()});
+coordUI();
+
+/* ---------- sólidos ---------- */
+const SOL=[
+  {nome:'Cubo de aresta 2',
+   V:{O:[0,0,0],A:[2,0,0],B:[2,2,0],C:[0,2,0],D:[0,2,2],E:[0,0,2],F:[2,0,2],G:[2,2,2]},
+   F:['OABC','EFGD','OAFE','CBGD','OCDE','ABGF'],hid:'O',
+   txt:'O cubo [OABCDEFG] tem aresta 2 e os vértices A, C e E estão nos semieixos positivos Ox, Oy e Oz. Cada coordenada de um vértice só pode ser 0 ou 2: basta ver se o vértice está atrás ou à frente, à esquerda ou à direita, em baixo ou em cima.'},
+  {nome:'Paralelepípedo',
+   V:{O:[0,0,0],A:[3,0,0],B:[3,3,0],C:[0,3,0],D:[0,3,5],E:[0,0,5],F:[3,0,5],G:[3,3,5]},
+   F:['OABC','EFGD','OAFE','CBGD','OCDE','ABGF'],hid:'O',
+   txt:'Bloco de madeira [OABCDEFG] com três faces nos planos coordenados. Sabe-se que G(3, 3, 5). Então a abcissa de A é 3, a ordenada de C é 3 e a cota de E é 5. Os outros vértices combinam estes três números com zeros.'},
+  {nome:'Cubo com cotas negativas',
+   V:{A:[0,0,-2],B:[4,0,-2],C:[4,4,-2],D:[0,4,-2],F:[0,0,2],G:[4,0,2],H:[4,4,2],E:[0,4,2],M:[4,0,0],N:[0,4,0]},
+   F:['ABCD','FGHE','ABGF','DCHE','ADEF','BCHG'],hid:'A',pts:['M','N'],
+   txt:'Cubo [ABCDEFGH] de 4 cm de aresta. O, M e N são os pontos médios das arestas [AF], [BG] e [DE]; M, N e F estão nos semieixos positivos Ox, Oy e Oz. Como O está a meio de uma aresta vertical, metade do cubo fica abaixo do plano xOy: as cotas são 2 ou −2.'},
+  {nome:'Prisma oblíquo',
+   V:{O:[0,0,0],A:[10,0,0],B:[10,20,0],C:[0,20,0],D:[0,10,35],E:[0,-10,35],F:[10,-10,35],G:[10,10,35]},
+   F:['OABC','EFGD','OAFE','ABGF','BCDG','COED'],hid:'O',
+   txt:'Modelo de uma torre inclinada: o prisma oblíquo [OABCDEFG], com B(10, 20, 0), F(10, −10, 35) e as faces [OABC] e [OCDE] nos planos coordenados (unidade: cm).',
+   calc:'A<sub>[OABC]</sub> = 10 × 20 = 200 cm²<br>h = cota de F = 35<br>V = A<sub>base</sub> × h = 200 × 35 = <b>7000 cm³</b>',
+   nota:'Num prisma oblíquo a altura não é a aresta lateral: é a distância entre as bases, ou seja, a cota da base de cima.'},
+  {nome:'Pirâmide',
+   V:{O:[0,0,0],A:[6,0,0],B:[6,6,0],C:[0,6,0],V:[3,3,8]},
+   F:['OABC','OAV','ABV','BCV','COV'],hid:'O',
+   txt:'Pirâmide [OABCV] de base quadrada [OABC] no plano xOy, com A(6, 0, 0) e 96 unidades cúbicas de volume. Qual é a cota de V, sabendo que é positiva? A cota de V é a distância de V ao plano xOy, ou seja, a altura h. Neste modelo V está na vertical do centro da base.',
+   calc:'96 = ⅓ × 6² × h ⇔ 96 = 12h ⇔ h = 8<br>A cota de V é <b>8</b>.'}
+];
+let solI=0,solCo=true;
+const solBuild=(i=solI,co=solCo)=>{
+  const S=SOL[i],vs=Object.values(S.V),mx=[0,1,2].map(k=>Math.max(...vs.map(p=>p[k]))),mn=[0,1,2].map(k=>Math.min(...vs.map(p=>p[k])));
+  const ext=Math.max(...mx.map((v,k)=>v-mn[k]));
+  const L=mx.map(v=>Math.max(v,0)+ext*.28),N=mn.map(v=>Math.max(-v,0)+ext*.18);
+  const it=[axes(L,{N})];const ctr=[0,1,2].map(k=>(mx[k]+mn[k])/2);
+  for(const fc of S.F)it.push(poly([...fc].map(n=>S.V[n]),'sol',.16));
+  const done=new Set();
+  for(const fc of S.F)for(let j=0;j<fc.length;j++){const a=fc[j],b=fc[(j+1)%fc.length],key=[a,b].sort().join('');if(done.has(key))continue;done.add(key);it.push(seg(S.V[a],S.V[b],'E',{hid:a===S.hid||b===S.hid}))}
+  for(const[n,p]of Object.entries(S.V)){
+    const extra=S.pts&&S.pts.includes(n);
+    it.push(pt(p,extra?'acc':'E',extra?1:.7));
+    it.push(lab(p,co?[[n,'acc'],[fp(p),null]]:[[n,'acc']],'ink',{out:ctr}));
+  }
+  return it;
+};
+const vS=new View($('vSol'),solBuild,{th:.6,ph:1.08,zoom:.86});
+const solInfo=(S)=>`<h3 style="margin-top:0">${S.nome}</h3><p>${S.txt}</p><ul class="coords">${Object.entries(S.V).map(([n,p])=>`<li><b>${n}</b>${fp(p)}</li>`).join('')}</ul>${S.calc?`<p class="calc">${S.calc}</p>`:''}${S.nota?`<p class="mu" style="margin:8px 0 0">${S.nota}</p>`:''}`;
+$('solBtns').innerHTML=SOL.map((S,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${S.nome}</button>`).join('');
+const solUI=()=>{$('solInfo').innerHTML=solInfo(SOL[solI]);vS.refresh()};
+$('solBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;solI=+b.dataset.i;pressed($('solBtns'),b);solUI()});
+$('solCoords').addEventListener('click',e=>{solCo=!solCo;e.currentTarget.setAttribute('aria-pressed',solCo);vS.refresh()});
+solUI();
+$('solPrint').innerHTML=SOL.map((S,i)=>`<div class="panel" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6mm;align-items:center"><div data-sp="${i}"></div><div>${solInfo(S)}</div></div>`).join('');
+document.querySelectorAll('[data-sp]').forEach(d=>{const s=staticSVG(()=>solBuild(+d.dataset.sp,false));s.style.width='100%';s.style.height='auto';s.style.color='var(--ink)';d.appendChild(s)});
+
+/* ---------- planos ---------- */
+const NM={x:['abcissa','yOz'],y:['ordenada','xOz'],z:['cota','xOy']};
+const ps={k:'z',v:2};
+const planeBuild=(s=ps)=>{
+  const i=AX.indexOf(s.k),R=3.4,it=[axes(4.6,{N:[3.6,3.6,3.6]})];
+  const q=(u,w)=>{const p=[0,0,0],o=[0,1,2].filter(j=>j!==i);p[i]=s.v;p[o[0]]=u;p[o[1]]=w;return p};
+  if(s.v!==0)it.push(poly([q(-R,-R),q(R,-R),q(R,R),q(-R,R)].map(p=>{const c=[...p];c[i]=0;return c}),'dim',.07));
+  it.push(poly([q(-R,-R),q(R,-R),q(R,R),q(-R,R)],s.k,.32,s.k));
+  const ax=[0,0,0];ax[i]=s.v;it.push(pt(ax,s.k,1.1));
+  for(const[u,w]of [[2,-2],[-2,2],[2,2]]){const p=q(u,w);it.push(pt(p,'acc',.9),lab(p,[['(',null],...p.map((v,j)=>[[f(v),j===i?s.k:null],[j<2?', ':')',null]]).flat()],'ink',{dy:-16}))}
+  it.push(lab(q(R,R),`${s.k} = ${f(s.v)}`,s.k,{dy:-14,big:1}));
+  return it;
+};
+const vP=new View($('vPlane'),planeBuild,{th:.62,ph:1.05,zoom:.78});
+$('planeBtns').innerHTML=['z','y','x'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==='z'}">${k} = …</button>`).join('');
+const planeUI=()=>{
+  const[nome,par]=NM[ps.k];
+  $('op').textContent=f(ps.v);$('rp').value=ps.v;$('rp').style.setProperty('--c',`var(--${ps.k})`);$('rpL').textContent=ps.k+' =';$('rpL').className='c'+ps.k;$('op').className='c'+ps.k;
+  $('planeOut').innerHTML=`<span class="c${ps.k}">${ps.k} = ${f(ps.v)}</span>`;
+  $('planeWhere').textContent=ps.v===0?`É o próprio plano ${par}: todos os pontos têm ${nome} nula.`:`É um plano paralelo ao plano ${par}. Todos os seus pontos têm ${nome} igual a ${f(ps.v)}; as outras duas coordenadas podem ser quaisquer.`;
+  vP.refresh();
+};
+$('planeBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ps.k=b.dataset.k;pressed($('planeBtns'),b);planeUI()});
+$('rp').addEventListener('input',e=>{ps.v=+e.target.value;planeUI()});
+planeUI();
+const PP=[['z',2,'z = 2, paralelo a xOy'],['y',2,'y = 2, paralelo a xOz'],['x',2,'x = 2, paralelo a yOz']];
+$('planePrint').innerHTML='<div class="gal">'+PP.map((d,i)=>`<figure data-pp="${i}"><figcaption>${d[2]}</figcaption></figure>`).join('')+'</div>';
+PP.forEach((d,i)=>document.querySelector(`[data-pp="${i}"]`).prepend(staticSVG(()=>planeBuild({k:d[0],v:d[1]}))));
+
+/* ---------- prédio ---------- */
+const FACES=[
+  {nome:'Cobertura',eq:'z = 15',k:'z',v:15,txt:'Plano ao nível da cobertura: todos os pontos têm cota igual a 15.'},
+  {nome:'Solo',eq:'z = 0',k:'z',v:0,txt:'É o plano xOy: todos os pontos têm cota nula.'},
+  {nome:'Parte lateral',eq:'y = 8',k:'y',v:8,txt:'Todos os pontos têm ordenada igual a 8.'},
+  {nome:'Parte lateral oculta',eq:'y = 0',k:'y',v:0,txt:'É o plano xOz: todos os pontos têm ordenada nula.'},
+  {nome:'Parte da frente',eq:'x = 9',k:'x',v:9,txt:'Todos os pontos têm abcissa igual a 9.'},
+  {nome:'Parte de trás (oculta)',eq:'x = 0',k:'x',v:0,txt:'É o plano yOz: todos os pontos têm abcissa nula.'}
+];
+let fI=0;
+const bldBuild=()=>{
+  const D=[9,8,15],it=[axes([13,12,19.5],{N:[2,2,2]})];
+  it.push(box([0,0,0],D,'bld',.13,'E'));
+  for(const z of [3.75,7.5,11.25])it.push(seg([9,0,z],[9,8,z],'dim'),seg([9,8,z],[0,8,z],'dim'));
+  for(const z of [0,3.75,7.5,11.25])for(const[y0,y1]of [[1.2,3.2],[4.8,6.8]])it.push(poly([[9,y0,z+1],[9,y1,z+1],[9,y1,z+2.8],[9,y0,z+2.8]],'E',.28));
+  for(const z of [0,3.75,7.5,11.25])it.push(poly([[2,8,z+1],[6.5,8,z+1],[6.5,8,z+2.8],[2,8,z+2.8]],'E',.2));
+  const F=FACES[fI],i=AX.indexOf(F.k),m=3,o=[0,1,2].filter(j=>j!==i);
+  const q=(u,w)=>{const p=[0,0,0];p[i]=F.v;p[o[0]]=u;p[o[1]]=w;return p};
+  const a0=-m,a1=D[o[0]]+m,b0=-m,b1=D[o[1]]+m;
+  it.push(poly([q(a0,b0),q(a1,b0),q(a1,b1),q(a0,b1)],F.k,.3,F.k),lab(q(a1,b1),F.eq,F.k,{dy:-14,big:1}));
+  it.push(lab([9,0,0],'9','x',{dx:-10,dy:16}),lab([0,8,0],'8','y',{dy:16}),lab([0,0,15],'15','z',{dx:-16}));
+  return it;
+};
+const vB=new View($('vBld'),bldBuild,{th:.62,ph:1.12,zoom:.8});
+$('faceList').innerHTML=FACES.map((F,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${i===0}"><span>${F.nome}</span><span class="eq c${F.k}">${F.eq}</span><small>${F.txt}</small></button></li>`).join('');
+$('faceList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fI=+b.dataset.i;pressed($('faceList'),b);vB.refresh()});
+
+/* ---------- retas ---------- */
+const ls={k:'x',p:2,q:3};
+const lineBuild=(s=ls)=>{
+  const i=AX.indexOf(s.k),o=[0,1,2].filter(j=>j!==i),R=3.6,it=[axes(4.6,{N:[3.6,3.6,3.6]})];
+  const val=[0,0,0];val[o[0]]=s.p;val[o[1]]=s.q;
+  for(const[jj,vv]of [[o[0],s.p],[o[1],s.q]]){
+    const other=o.find(j=>j!==jj);
+    const q=(u,w)=>{const p=[...val];p[jj]=vv;p[i]=u;p[other]=w;return p};
+    it.push(poly([q(-R,-R),q(R,-R),q(R,R),q(-R,R)],AX[jj],.2,AX[jj]),lab(q(-R,R),`${AX[jj]} = ${f(vv)}`,AX[jj],{dy:-12,big:1}));
+  }
+  const a=[...val],b=[...val];a[i]=-4.4;b[i]=4.4;it.push(seg(a,b,'acc',{w:2.6}));
+  it.push(pt(val,'acc',1.5),lab(val,fp(val),'acc',{dx:34,dy:16,big:1}));
+  return it;
+};
+const vL=new View($('vLine'),lineBuild,{th:.62,ph:1.05,zoom:.8});
+const PL={x:'yOz',y:'xOz',z:'xOy'};
+$('lineBtns').innerHTML=AX.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==='x'}">Paralela a O${k}</button>`).join('');
+const lineUI=()=>{
+  const i=AX.indexOf(ls.k),o=[0,1,2].filter(j=>j!==i),n0=AX[o[0]],n1=AX[o[1]];
+  $('rl1L').textContent=n0+' =';$('rl2L').textContent=n1+' =';$('rl1L').className='c'+n0;$('rl2L').className='c'+n1;
+  $('ol1').textContent=f(ls.p);$('ol2').textContent=f(ls.q);$('ol1').className='c'+n0;$('ol2').className='c'+n1;
+  $('rl1').style.setProperty('--c',`var(--${n0})`);$('rl2').style.setProperty('--c',`var(--${n1})`);
+  $('lineOut').innerHTML=`<span class="c${n0}">${n0} = ${f(ls.p)}</span> ∧ <span class="c${n1}">${n1} = ${f(ls.q)}</span>`;
+  const P=[0,0,0];P[o[0]]=ls.p;P[o[1]]=ls.q;
+  const eixo=(ls.p===0&&ls.q===0)?` Como as duas coordenadas fixas são 0, a reta é o próprio eixo O${ls.k}.`:'';
+  $('lineWhere').textContent=`A reta é a interseção dos planos ${n0} = ${f(ls.p)} e ${n1} = ${f(ls.q)}. Todos os seus pontos têm ${NM[n0][0]} ${f(ls.p)} e ${NM[n1][0]} ${f(ls.q)}; só a ${NM[ls.k][0]} varia. É paralela ao eixo O${ls.k} e interseta o plano ${PL[ls.k]} no ponto ${fp(P)}.${eixo}`;
+  vL.refresh();
+};
+$('lineBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ls.k=b.dataset.k;pressed($('lineBtns'),b);lineUI()});
+$('rl1').addEventListener('input',e=>{ls.p=+e.target.value;lineUI()});
+$('rl2').addEventListener('input',e=>{ls.q=+e.target.value;lineUI()});
+lineUI();
+const LP=[['x','y = 2 ∧ z = 3, paralela a Ox'],['y','x = 2 ∧ z = 3, paralela a Oy'],['z','x = 2 ∧ y = 3, paralela a Oz']];
+$('linePrint').innerHTML='<div class="gal">'+LP.map((d,i)=>`<figure data-lp="${i}"><figcaption>${d[1]}</figcaption></figure>`).join('')+'</div>';
+LP.forEach((d,i)=>document.querySelector(`[data-lp="${i}"]`).prepend(staticSVG(()=>lineBuild({k:d[0],p:2,q:3}))));
+
+/* ---------- faces e arestas ---------- */
+const PV={A:[0,0,-1],B:[3,0,-1],C:[3,2,-1],D:[0,2,-1],F:[0,0,3],G:[3,0,3],H:[3,2,3],E:[0,2,3]};
+const PF=[
+  {nome:'Face [EFGH], a de cima',eq:'z = 3',k:'z',v:['E','F','G','H'],cond:'z = 3 ∧ 0 ≤ x ≤ 3 ∧ 0 ≤ y ≤ 2',txt:'Todos os pontos têm cota 3; a abcissa varia de 0 a 3 e a ordenada de 0 a 2.'},
+  {nome:'Face [ABCD], a de baixo',eq:'z = −1',k:'z',v:['A','B','C','D'],cond:'z = −1 ∧ 0 ≤ x ≤ 3 ∧ 0 ≤ y ≤ 2',txt:'Plano ABC: todos os pontos têm cota −1.'},
+  {nome:'Face [BCHG], a da frente',eq:'x = 3',k:'x',v:['B','C','H','G'],cond:'x = 3 ∧ 0 ≤ y ≤ 2 ∧ −1 ≤ z ≤ 3',txt:'Plano BCH: todos os pontos têm abcissa 3.'},
+  {nome:'Face [ADEF], a de trás',eq:'x = 0',k:'x',v:['A','D','E','F'],cond:'x = 0 ∧ 0 ≤ y ≤ 2 ∧ −1 ≤ z ≤ 3',txt:'Plano ADE: está no plano yOz, abcissa nula.'},
+  {nome:'Face [CDEH], lateral direita',eq:'y = 2',k:'y',v:['C','D','E','H'],cond:'y = 2 ∧ 0 ≤ x ≤ 3 ∧ −1 ≤ z ≤ 3',txt:'Plano CDE: todos os pontos têm ordenada 2.'},
+  {nome:'Face [ABGF], lateral esquerda',eq:'y = 0',k:'y',v:['A','B','G','F'],cond:'y = 0 ∧ 0 ≤ x ≤ 3 ∧ −1 ≤ z ≤ 3',txt:'Plano AFG: está no plano xOz, ordenada nula.'},
+  {nome:'Aresta [GH]',eq:'paralela a Oy',k:'y',e:['G','H'],cond:'x = 3 ∧ z = 3 ∧ 0 ≤ y ≤ 2',txt:'Está na reta x = 3 ∧ z = 3; só a ordenada varia, de 0 a 2.'},
+  {nome:'Aresta [BG]',eq:'paralela a Oz',k:'z',e:['B','G'],cond:'x = 3 ∧ y = 0 ∧ −1 ≤ z ≤ 3',txt:'Está na reta x = 3 ∧ y = 0; só a cota varia, de −1 a 3.'},
+  {nome:'Aresta [DC]',eq:'paralela a Ox',k:'x',e:['D','C'],cond:'y = 2 ∧ z = −1 ∧ 0 ≤ x ≤ 3',txt:'Está na reta y = 2 ∧ z = −1; só a abcissa varia, de 0 a 3.'}
+];
+let pfI=0;
+const faceBuild=()=>{
+  const it=[axes([5,4.4,4.8],{N:[1.6,1.6,2.4]})],ctr=[1.5,1,1];
+  it.push(box(PV.A,PV.H,'sol',.1,'E'));
+  const S=PF[pfI];
+  if(S.v)it.push(poly(S.v.map(n=>PV[n]),S.k,.5,S.k));
+  if(S.e)it.push(seg(PV[S.e[0]],PV[S.e[1]],'acc',{w:3}));
+  for(const[n,p]of Object.entries(PV))it.push(pt(p,'E',.6),lab(p,[[n,'acc'],[fp(p),null]],'ink',{out:ctr}));
+  return it;
+};
+const vF=new View($('vFace'),faceBuild,{th:.6,ph:1.08,zoom:.8});
+$('pfList').innerHTML=PF.map((S,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${i===0}"><span>${S.nome} <span class="mu">· ${S.eq}</span></span><span class="eq c${S.k}" style="font-size:15px">${S.cond}</span><small>${S.txt}</small></button></li>`).join('');
+$('pfList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pfI=+b.dataset.i;pressed($('pfList'),b);vF.refresh()});
+
+if(GL)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
